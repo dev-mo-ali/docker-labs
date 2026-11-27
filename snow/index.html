@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Snow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.5/dist/index.global.js"></script>
+<style type="text/tailwindcss">
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Outfit", "Segoe UI", sans-serif;
+  --color-night-50: #eef6ff;
+  --color-night-800: #1d2a52;
+  --color-night-900: #121c3d;
+  --color-night-950: #0a1128;
+  --color-ice: #9be3ff;
+  --color-frost: #e6f3ff;
+  --color-aurora: #7cf5c8;
+  --color-violet: #c4b5fd;
+  --color-blush: #ffb3c7;
+  --color-ember: #ffcf8a;
+}
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body class="bg-night-950 text-night-50 font-sans font-light leading-relaxed overflow-x-hidden" style="color-scheme: dark">
+
+<canvas id="snow-canvas" aria-hidden="true" class="fixed inset-0 w-full h-full z-0 pointer-events-none"></canvas>
+
+<div class="relative z-10 max-w-2xl mx-auto px-5">
+
+  <!-- Hero -->
+  <header class="pt-[16vh] pb-[9vh]">
+    <p class="text-xs tracking-[0.25em] uppercase font-semibold bg-gradient-to-r from-ice via-aurora to-violet bg-clip-text text-transparent mb-4">A field guide to frozen water</p>
+    <h1 class="font-display text-7xl sm:text-8xl md:text-9xl leading-none bg-gradient-to-br from-frost via-ice to-violet bg-clip-text text-transparent pb-2" style="text-wrap: balance">Snow</h1>
+    <p class="mt-5 text-lg text-night-50/70 max-w-xl">Snow is what happens when a cloud is too cold to make rain. The water skips the liquid stage entirely, freezing straight out of the air one molecule at a time, until it is heavy enough to drift down.</p>
+  </header>
+
+  <!-- Birth of a flake -->
+  <section class="py-12 border-t border-violet/20">
+    <h2 class="font-display text-3xl font-semibold text-violet mb-4" style="text-wrap: balance">How a flake is born</h2>
+    <p>High in a cloud below freezing, droplets of supercooled water hang in the air, still liquid at −10&nbsp;°C. When one freezes onto a speck of dust or pollen it becomes a seed of ice, and vapor from the surrounding air starts depositing on it directly as solid crystal. A finished snowflake holds about <span class="text-ember font-semibold">a quintillion water molecules</span>, each one laid in place from the air.</p>
+    <p class="mt-4">It is six-sided because ice is: water molecules lock together in a hexagonal lattice. And its six arms match because they grew together. All six took the same fall through the same air, so they record the <span class="text-blush font-semibold">same history</span> of temperature and humidity.</p>
+
+    <div class="mt-7 grid grid-cols-1 sm:grid-cols-3 gap-3">
+      <div class="rounded-2xl p-5 bg-gradient-to-br from-ice/20 to-ice/5 border border-ice/30">
+        <b class="block font-display text-3xl font-semibold text-ice tabular-nums">10<sup>18</sup></b>
+        <span class="text-sm text-night-50/60">water molecules in a typical snowflake</span>
+      </div>
+      <div class="rounded-2xl p-5 bg-gradient-to-br from-aurora/20 to-aurora/5 border border-aurora/30">
+        <b class="block font-display text-3xl font-semibold text-aurora tabular-nums">~1 m/s</b>
+        <span class="text-sm text-night-50/60">how fast a snowflake falls, against ~9&nbsp;m/s for a large raindrop</span>
+      </div>
+      <div class="rounded-2xl p-5 bg-gradient-to-br from-ember/20 to-ember/5 border border-ember/30">
+        <b class="block font-display text-3xl font-semibold text-ember tabular-nums">2,896 cm</b>
+        <span class="text-sm text-night-50/60">snow at Mount Baker, Washington in the 1998–99 season, the most measured in one season</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shapes by temperature -->
+  <section class="py-12 border-t border-violet/20">
+    <h2 class="font-display text-3xl font-semibold text-aurora mb-4" style="text-wrap: balance">The shape is a thermometer</h2>
+    <p>In 1936 the physicist Ukichiro Nakaya grew the first snow crystals in a lab and found that their shape depends on the temperature they form in, and on how humid the air is.</p>
+    <ul class="mt-6 grid gap-4">
+      <li class="rounded-2xl p-5 bg-night-900/80 border-l-4 border-blush backdrop-blur-sm">
+        <b class="font-semibold text-blush">0 to −3 °C: thin plates</b>
+        <span class="block text-night-50/70 text-[0.95rem]">Flat hexagons, often with ridges running out to the corners. They come in wet, heavy snowfalls near freezing.</span>
+      </li>
+      <li class="rounded-2xl p-5 bg-night-900/80 border-l-4 border-ice backdrop-blur-sm">
+        <b class="font-semibold text-ice">−3 to −10 °C: needles and columns</b>
+        <span class="block text-night-50/70 text-[0.95rem]">The crystal grows long instead of wide. Needles peak near −5&nbsp;°C and fall as a fine white dust.</span>
+      </li>
+      <li class="rounded-2xl p-5 bg-night-900/80 border-l-4 border-aurora backdrop-blur-sm">
+        <b class="font-semibold text-aurora">−10 to −22 °C: plates and stars</b>
+        <span class="block text-night-50/70 text-[0.95rem]">Near −15&nbsp;°C in humid air you get the classic stellar dendrite, the branching star that ends up on sweaters and holiday cards.</span>
+      </li>
+      <li class="rounded-2xl p-5 bg-night-900/80 border-l-4 border-violet backdrop-blur-sm">
+        <b class="font-semibold text-violet">Below −22 °C: columns again</b>
+        <span class="block text-night-50/70 text-[0.95rem]">Small, hard columns and plates mixed together. This is the squeaky, powdery snow of a deep continental winter.</span>
+      </li>
+    </ul>
+  </section>
+
+  <!-- Quiet and white -->
+  <section class="py-12 border-t border-violet/20">
+    <h2 class="font-display text-3xl font-semibold text-blush mb-4" style="text-wrap: balance">The hush of it</h2>
+    <div class="rounded-2xl p-6 bg-gradient-to-br from-blush/15 via-violet/10 to-ice/15 border border-violet/25">
+      <p>Fresh snow can be <span class="text-ember font-semibold">more than 90% air</span>, trapped in the gaps between tangled crystals. Those pockets soak up sound the way acoustic foam does, which is why a snowy street goes so quiet.</p>
+      <p class="mt-4">Ice itself is clear. Snow looks white because light bounces off countless crystal faces and scatters every color equally. Look into a deep hole dug in a drift and you'll see a faint <em class="font-display text-ice text-lg">blue</em>: ice absorbs a little of the red end of the spectrum.</p>
+      <p class="mt-4">The first person to photograph a single snow crystal was Wilson Bentley, a Vermont farmer, in 1885. Over a lifetime he captured more than 5,000 of them and never found two alike.</p>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section class="py-12 border-t border-violet/20">
+    <h2 class="font-display text-3xl font-semibold text-ice mb-4" style="text-wrap: balance">Letters from the sky</h2>
+    <p>Nakaya called snow crystals <em class="font-display text-violet">letters sent from heaven</em>. If you know the shapes, each one tells you the weather it fell through.</p>
+    <div class="mt-6 grid gap-4">
+      <figure class="rounded-2xl overflow-hidden border border-ice/30 bg-night-900/80">
+        <img src="images/snow-stellar.jpg" alt="Macro photo of a real six-armed stellar dendrite snowflake, its feathery branches lit against dark wool" class="w-full max-w-full block">
+        <figcaption class="px-5 py-3 text-sm text-night-50/60"><span class="text-ice font-semibold">Stellar dendrite.</span> Grown near −15&nbsp;°C in moist air. Each pair of side branches marks a moment when the humidity rose. <span class="text-night-50/40">Photo: Alexey Kljatov</span></figcaption>
+      </figure>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <figure class="rounded-2xl overflow-hidden border border-aurora/30 bg-night-900/80">
+          <img src="images/snow-branched-plate.jpg" alt="Macro photo of a snowflake with six short arms, each ending in a small hexagonal plate" class="w-full max-w-full block">
+          <figcaption class="px-5 py-3 text-sm text-night-50/60"><span class="text-aurora font-semibold">Star with plate tips.</span> It began branching, then fell into drier air and finished each arm with a small hexagon. <span class="text-night-50/40">Photo: Alexey Kljatov</span></figcaption>
+        </figure>
+        <figure class="rounded-2xl overflow-hidden border border-blush/30 bg-night-900/80">
+          <img src="images/snow-plate.jpg" alt="Macro photo of a flat hexagonal snow crystal plate with ridged rings, on a blue-gray background" class="w-full max-w-full block">
+          <figcaption class="px-5 py-3 text-sm text-night-50/60"><span class="text-blush font-semibold">Plate.</span> A flat hexagon from air too dry for branches. The rings inside are earlier edges, kept as it grew. <span class="text-night-50/40">Photo: Alexey Kljatov</span></figcaption>
+        </figure>
+      </div>
+      <figure class="rounded-2xl overflow-hidden border border-violet/30 bg-night-900/80 sm:grid sm:grid-cols-[2fr_3fr] sm:items-center">
+        <img src="images/bentley-snowflakes.jpg" alt="A page of twelve numbered black-and-white snowflake photographs by Wilson Bentley, plates and stars on black" class="w-full max-w-full block">
+        <figcaption class="px-5 py-4 text-sm text-night-50/60"><span class="text-violet font-semibold">Where it started.</span> Twelve of Wilson Bentley's photomicrographs, taken in Jericho, Vermont between 1885 and 1931. He shot each one on a glass plate through a microscope, working in the cold before the crystal could melt. <span class="text-night-50/40">Photo: Wilson Bentley, public domain</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Controls -->
+  <section class="py-12 border-t border-violet/20">
+    <h2 class="font-display text-3xl font-semibold text-frost mb-4" style="text-wrap: balance">Let it snow</h2>
+    <p>You control the weather behind this page. Let it run for a while and the snow settles along the bottom of the screen.</p>
+    <div class="mt-5 flex flex-wrap gap-3" role="group" aria-label="Snowfall intensity">
+      <button type="button" data-mode="flurries" aria-pressed="false"
+        class="px-5 py-2.5 rounded-full text-sm font-semibold border border-aurora/40 text-aurora bg-aurora/10 cursor-pointer transition hover:bg-aurora/25 focus-visible:outline-2 focus-visible:outline-aurora aria-pressed:bg-aurora aria-pressed:text-night-950">Flurries</button>
+      <button type="button" data-mode="steady" aria-pressed="true"
+        class="px-5 py-2.5 rounded-full text-sm font-semibold border border-ice/40 text-ice bg-ice/10 cursor-pointer transition hover:bg-ice/25 focus-visible:outline-2 focus-visible:outline-ice aria-pressed:bg-ice aria-pressed:text-night-950">Steady snow</button>
+      <button type="button" data-mode="blizzard" aria-pressed="false"
+        class="px-5 py-2.5 rounded-full text-sm font-semibold border border-violet/40 text-violet bg-violet/10 cursor-pointer transition hover:bg-violet/25 focus-visible:outline-2 focus-visible:outline-violet aria-pressed:bg-violet aria-pressed:text-night-950">Blizzard</button>
+      <button type="button" id="clear-ground"
+        class="px-5 py-2.5 rounded-full text-sm font-semibold border border-frost/25 text-frost/80 cursor-pointer transition hover:bg-frost/10 focus-visible:outline-2 focus-visible:outline-frost">Shovel the snow</button>
+    </div>
+    <p class="mt-3 text-sm text-night-50/50">If your device is set to reduce motion, the snow stays still.</p>
+  </section>
+
+  <footer class="border-t border-violet/20 py-9 pb-14 text-sm text-night-50/50">
+    Sources: snow crystal physics and the shape-by-temperature diagram (K. Libbrecht, Caltech; U. Nakaya, <em>Snow Crystals</em>, 1954), the Mount Baker seasonal record (NOAA National Climate Extremes Committee), and Wilson Bentley's photographs (Bentley &amp; Humphreys, <em>Snow Crystals</em>, 1931).
+    <span class="block mt-3">Photos: snowflake macros by Alexey Kljatov, <a class="underline hover:text-ice" href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, resized, via Wikimedia Commons (<a class="underline hover:text-ice" href="https://commons.wikimedia.org/wiki/File:Real_snowflake_-_Flickr_-_Alexey_Kljatov_(1).jpg">stellar dendrite</a>, <a class="underline hover:text-ice" href="https://commons.wikimedia.org/wiki/File:Macro_photo_of_snowflake.jpg">star with plate tips</a>, <a class="underline hover:text-ice" href="https://commons.wikimedia.org/wiki/File:Real_snowflake_-_Flickr_-_Alexey_Kljatov_(3).jpg">plate</a>). Snowflake plate by Wilson Bentley, public domain, via <a class="underline hover:text-ice" href="https://commons.wikimedia.org/wiki/File:SnowflakesWilsonBentley.jpg">Wikimedia Commons</a>.</span>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var canvas = document.getElementById('snow-canvas');
+  var ctx = canvas.getContext('2d');
+  var dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var W = 0, H = 0;
+  var flakes = [];
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var t = 0;
+
+  // mostly white flakes with a faint tint of ice, violet or blush
+  var tints = ['238,246,255', '238,246,255', '155,227,255', '196,181,253', '255,179,199'];
+
+  var modes = {
+    flurries: { count: 70,  speed: 0.5, wind: 0.15 },
+    steady:   { count: 190, speed: 0.9, wind: 0.4 },
+    blizzard: { count: 440, speed: 2.0, wind: 3.0 }
+  };
+  var mode = modes.steady;
+
+  // settled snow: one height per 8px column along the bottom edge
+  var COL = 8;
+  var ground = [];
+  function resetGround(prefill) {
+    var n = Math.ceil(W / COL) + 2;
+    ground = new Array(n);
+    for (var i = 0; i < n; i++) {
+      ground[i] = prefill ? H * 0.025 + Math.sin(i * 0.18) * H * 0.008 + Math.sin(i * 0.05) * H * 0.012 : 0;
+    }
+  }
+
+  function resize() {
+    W = window.innerWidth;
+    H = window.innerHeight;
+    canvas.width = W * dpr;
+    canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    resetGround(reduced);
+    if (reduced) frame();
+  }
+
+  function makeFlake() {
+    var depth = 0.3 + Math.random() * 0.7;
+    return {
+      x: Math.random() * W,
+      y: -10 - Math.random() * 60,
+      depth: depth,
+      r: 0.8 + depth * depth * 3.4,
+      star: depth > 0.8,
+      tint: tints[(Math.random() * tints.length) | 0],
+      phase: Math.random() * Math.PI * 2,
+      sway: 0.3 + Math.random() * 0.7,
+      rot: Math.random() * Math.PI,
+      spin: (Math.random() - 0.5) * 0.02
+    };
+  }
+
+  function fill(n) {
+    flakes.length = 0;
+    for (var i = 0; i < n; i++) {
+      var f = makeFlake();
+      f.y = Math.random() * H; // already snowing on the first frame
+      flakes.push(f);
+    }
+  }
+
+  function drawStar(f) {
+    var r = f.r * 1.6;
+    ctx.save();
+    ctx.translate(f.x, f.y);
+    ctx.rotate(f.rot);
+    ctx.beginPath();
+    for (var k = 0; k < 6; k++) {
+      ctx.moveTo(0, 0);
+      ctx.lineTo(0, -r);
+      ctx.moveTo(0, -r * 0.55);
+      ctx.lineTo(-r * 0.3, -r * 0.75);
+      ctx.moveTo(0, -r * 0.55);
+      ctx.lineTo(r * 0.3, -r * 0.75);
+      ctx.rotate(Math.PI / 3);
+    }
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function settle(x, r) {
+    var c = Math.round(x / COL);
+    if (c < 0 || c >= ground.length) return;
+    var max = H * 0.07;
+    var add = r * 0.22;
+    ground[c] = Math.min(max, ground[c] + add);
+    if (c > 0) ground[c - 1] = Math.min(max, ground[c - 1] + add * 0.5);
+    if (c < ground.length - 1) ground[c + 1] = Math.min(max, ground[c + 1] + add * 0.5);
+  }
+
+  function drawGround() {
+    var g = ctx.createLinearGradient(0, H - H * 0.08, 0, H);
+    g.addColorStop(0, 'rgba(238,246,255,0.75)');
+    g.addColorStop(1, 'rgba(196,181,253,0.45)');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.moveTo(0, H);
+    for (var i = 0; i < ground.length; i++) {
+      // average neighbours so the drift has a soft edge
+      var a = ground[i - 1] !== undefined ? ground[i - 1] : ground[i];
+      var b = ground[i + 1] !== undefined ? ground[i + 1] : ground[i];
+      ctx.lineTo(i * COL, H - (a + ground[i] * 2 + b) / 4);
+    }
+    ctx.lineTo(W, H);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  function frame() {
+    // night sky with a faint aurora glow
+    var g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, '#1d2a52');
+    g.addColorStop(0.55, '#121c3d');
+    g.addColorStop(1, '#0a1128');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+
+    var glow = ctx.createRadialGradient(W * 0.2, H * 0.05, 0, W * 0.2, H * 0.05, W * 0.75);
+    glow.addColorStop(0, 'rgba(124,245,200,0.10)');
+    glow.addColorStop(0.5, 'rgba(196,181,253,0.06)');
+    glow.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.lineCap = 'round';
+    for (var i = 0; i < flakes.length; i++) {
+      var f = flakes[i];
+      var alpha = 0.35 + f.depth * 0.55;
+      if (f.star) {
+        ctx.strokeStyle = 'rgba(' + f.tint + ',' + alpha + ')';
+        ctx.lineWidth = 0.6 + f.depth * 0.6;
+        drawStar(f);
+      } else {
+        ctx.fillStyle = 'rgba(' + f.tint + ',' + alpha + ')';
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      if (!reduced) {
+        f.y += mode.speed * (0.4 + f.depth);
+        f.x += Math.sin(t * 0.012 + f.phase) * f.sway * f.depth + mode.wind * f.depth;
+        f.rot += f.spin;
+        if (f.x > W + 10) f.x = -10;
+        else if (f.x < -10) f.x = W + 10;
+
+        var c = Math.round(f.x / COL);
+        var floor = H - (ground[c] || 0);
+        if (f.y > floor) {
+          settle(f.x, f.r);
+          flakes[i] = makeFlake();
+        }
+      }
+    }
+
+    drawGround();
+
+    if (!reduced) {
+      // a slow melt keeps the drift from filling the screen
+      for (var j = 0; j < ground.length; j++) ground[j] *= 0.9993;
+      t++;
+      requestAnimationFrame(frame);
+    }
+  }
+
+  window.addEventListener('resize', resize);
+  W = window.innerWidth;
+  H = window.innerHeight;
+  fill(mode.count);
+  resize();
+  if (!reduced) frame();
+
+  var buttons = document.querySelectorAll('[data-mode]');
+  buttons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      buttons.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+      btn.setAttribute('aria-pressed', 'true');
+      mode = modes[btn.dataset.mode];
+      fill(mode.count);
+      if (reduced) frame();
+    });
+  });
+
+  document.getElementById('clear-ground').addEventListener('click', function () {
+    resetGround(false);
+    if (reduced) frame();
+  });
+})();
+</script>
+</body>
+</html>

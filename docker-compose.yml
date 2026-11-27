@@ -1,0 +1,16 @@
+services:
+  rain:
+    image: devmoali/rain:1.0
+    build: ./rain
+    container_name: rain
+    ports:
+      - "8181:80"
+    restart: unless-stopped
+
+  snow:
+    image: devmoali/snow:1.0
+    build: ./snow
+    container_name: snow
+    ports:
+      - "9191:80"
+    restart: unless-stopped

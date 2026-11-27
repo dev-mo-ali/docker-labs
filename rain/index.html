@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rain</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.5/dist/index.global.js"></script>
+<style type="text/tailwindcss">
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Outfit", "Segoe UI", sans-serif;
+  --color-twilight-50: #eef4ff;
+  --color-twilight-800: #2b2a5e;
+  --color-twilight-900: #1b1a47;
+  --color-twilight-950: #110f33;
+  --color-drop: #8be9fd;
+  --color-sun: #ffd166;
+  --color-coral: #ff7b9c;
+  --color-mint: #6ef3c5;
+  --color-lilac: #b8a7ff;
+}
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body class="bg-twilight-950 text-twilight-50 font-sans font-light leading-relaxed overflow-x-hidden" style="color-scheme: dark">
+
+<canvas id="rain-canvas" aria-hidden="true" class="fixed inset-0 w-full h-full z-0 pointer-events-none"></canvas>
+
+<div class="relative z-10 max-w-2xl mx-auto px-5">
+
+  <!-- Hero -->
+  <header class="pt-[16vh] pb-[9vh]">
+    <p class="text-xs tracking-[0.25em] uppercase font-semibold bg-gradient-to-r from-drop via-mint to-sun bg-clip-text text-transparent mb-4">A field guide to falling water</p>
+    <h1 class="font-display text-7xl sm:text-8xl md:text-9xl leading-none bg-gradient-to-br from-drop via-lilac to-coral bg-clip-text text-transparent pb-2" style="text-wrap: balance">Rain</h1>
+    <p class="mt-5 text-lg text-twilight-50/70 max-w-xl">Every drop begins as vapor lifted a kilometer into the cold, gathers around a speck of dust or sea salt, and falls back as the sky letting go of what it can no longer hold.</p>
+  </header>
+
+  <!-- Birth of a drop -->
+  <section class="py-12 border-t border-lilac/20">
+    <h2 class="font-display text-3xl font-semibold text-lilac mb-4" style="text-wrap: balance">How a drop is born</h2>
+    <p>Warm air carries invisible water vapor upward. As it rises it cools, and around thousands of tiny condensation nuclei — dust, pollen, salt from breaking waves — the vapor condenses into cloud droplets about 0.02&nbsp;mm across. A single raindrop needs roughly <span class="text-sun font-semibold">a million of these</span> to collide and merge before it is heavy enough to fall.</p>
+    <p class="mt-4">And despite every illustration you have seen, a falling raindrop is not teardrop-shaped. Small drops are nearly perfect spheres; larger ones flatten against the air into the shape of a <span class="text-coral font-semibold">hamburger bun</span>, and beyond about 4.5&nbsp;mm they break apart mid-fall.</p>
+
+    <div class="mt-7 grid grid-cols-1 sm:grid-cols-3 gap-3">
+      <div class="rounded-2xl p-5 bg-gradient-to-br from-drop/20 to-drop/5 border border-drop/30">
+        <b class="block font-display text-3xl font-semibold text-drop tabular-nums">0.5–4 mm</b>
+        <span class="text-sm text-twilight-50/60">typical raindrop diameter</span>
+      </div>
+      <div class="rounded-2xl p-5 bg-gradient-to-br from-mint/20 to-mint/5 border border-mint/30">
+        <b class="block font-display text-3xl font-semibold text-mint tabular-nums">~9 m/s</b>
+        <span class="text-sm text-twilight-50/60">terminal velocity of a large drop</span>
+      </div>
+      <div class="rounded-2xl p-5 bg-gradient-to-br from-sun/20 to-sun/5 border border-sun/30">
+        <b class="block font-display text-3xl font-semibold text-sun tabular-nums">11,871 mm</b>
+        <span class="text-sm text-twilight-50/60">average yearly rain at Mawsynram, India — Earth's wettest place</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kinds of rain -->
+  <section class="py-12 border-t border-lilac/20">
+    <h2 class="font-display text-3xl font-semibold text-mint mb-4" style="text-wrap: balance">Kinds of rain</h2>
+    <p>Meteorologists sort rain by what pushes the air upward in the first place.</p>
+    <ul class="mt-6 grid gap-4">
+      <li class="rounded-2xl p-5 bg-twilight-900/80 border-l-4 border-sun backdrop-blur-sm">
+        <b class="font-semibold text-sun">Convective</b>
+        <span class="block text-twilight-50/70 text-[0.95rem]">Sun-heated ground sends air up fast. Short, heavy, often with thunder — the afternoon downpours of the tropics.</span>
+      </li>
+      <li class="rounded-2xl p-5 bg-twilight-900/80 border-l-4 border-mint backdrop-blur-sm">
+        <b class="font-semibold text-mint">Orographic</b>
+        <span class="block text-twilight-50/70 text-[0.95rem]">Moist wind forced up a mountainside. It rains on the windward slope and leaves a dry shadow behind the ridge.</span>
+      </li>
+      <li class="rounded-2xl p-5 bg-twilight-900/80 border-l-4 border-drop backdrop-blur-sm">
+        <b class="font-semibold text-drop">Frontal</b>
+        <span class="block text-twilight-50/70 text-[0.95rem]">A warm air mass slides over a cold one along a weather front. Wide, steady, gray — the all-day rain of temperate autumns.</span>
+      </li>
+      <li class="rounded-2xl p-5 bg-twilight-900/80 border-l-4 border-coral backdrop-blur-sm">
+        <b class="font-semibold text-coral">Monsoonal</b>
+        <span class="block text-twilight-50/70 text-[0.95rem]">A seasonal reversal of wind that carries an ocean's worth of moisture over land, feeding half the world's population through its harvests.</span>
+      </li>
+    </ul>
+  </section>
+
+  <!-- Petrichor -->
+  <section class="py-12 border-t border-lilac/20">
+    <h2 class="font-display text-3xl font-semibold text-coral mb-4" style="text-wrap: balance">The smell of it</h2>
+    <div class="rounded-2xl p-6 bg-gradient-to-br from-coral/15 via-lilac/10 to-drop/15 border border-lilac/25">
+      <p>The scent that rises when rain hits dry ground has a name: <em class="font-display text-lilac text-lg">petrichor</em>, coined in 1964 from the Greek <em>petra</em> (stone) and <em>ichor</em>, the fluid in the veins of the gods. It is mostly geosmin, an earthy compound made by soil bacteria, flung into the air by the tiny aerosols each impacting drop throws up.</p>
+      <p class="mt-4">The human nose can detect geosmin at concentrations below <span class="text-sun font-semibold">five parts per trillion</span> — we are more sensitive to the smell of coming rain than sharks are to blood.</p>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section class="py-12 border-t border-lilac/20">
+    <h2 class="font-display text-3xl font-semibold text-sun mb-4" style="text-wrap: balance">Caught mid-fall</h2>
+    <p>Rain is at its most beautiful at the edge of things — on a petal, a stem, the tip of a branch.</p>
+    <div class="mt-6 grid gap-4">
+      <figure class="rounded-2xl overflow-hidden border border-sun/30 bg-twilight-900/80">
+        <img src="images/rain-daisies.jpg" alt="Daisies in a sunlit shower, petals beaded with raindrops" class="w-full max-w-full block">
+        <figcaption class="px-5 py-3 text-sm text-twilight-50/60"><span class="text-sun font-semibold">Sunshower.</span> Rain falling through low golden light, each streak lit from behind.</figcaption>
+      </figure>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <figure class="rounded-2xl overflow-hidden border border-mint/30 bg-twilight-900/80">
+          <img src="images/rain-droplets.jpg" alt="A row of raindrops hanging from a green stem, each refracting a tiny daisy" class="w-full max-w-full block">
+          <figcaption class="px-5 py-3 text-sm text-twilight-50/60"><span class="text-mint font-semibold">Lenses.</span> Each hanging drop refracts the flower behind it, upside down — a row of tiny worlds.</figcaption>
+        </figure>
+        <figure class="rounded-2xl overflow-hidden border border-drop/30 bg-twilight-900/80">
+          <img src="images/rain-branches.jpg" alt="Dark conifer branches strung with glistening raindrops against a deep green blur" class="w-full max-w-full block">
+          <figcaption class="px-5 py-3 text-sm text-twilight-50/60"><span class="text-drop font-semibold">After the storm.</span> A conifer holds what the sky let go, one bead at a time.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Controls -->
+  <section class="py-12 border-t border-lilac/20">
+    <h2 class="font-display text-3xl font-semibold text-drop mb-4" style="text-wrap: balance">Watch it fall</h2>
+    <p>The storm behind this page is yours to conduct.</p>
+    <div class="mt-5 flex flex-wrap gap-3" role="group" aria-label="Rain intensity">
+      <button type="button" data-mode="drizzle" aria-pressed="false"
+        class="px-5 py-2.5 rounded-full text-sm font-semibold border border-mint/40 text-mint bg-mint/10 cursor-pointer transition hover:bg-mint/25 focus-visible:outline-2 focus-visible:outline-mint aria-pressed:bg-mint aria-pressed:text-twilight-950">Drizzle</button>
+      <button type="button" data-mode="steady" aria-pressed="true"
+        class="px-5 py-2.5 rounded-full text-sm font-semibold border border-drop/40 text-drop bg-drop/10 cursor-pointer transition hover:bg-drop/25 focus-visible:outline-2 focus-visible:outline-drop aria-pressed:bg-drop aria-pressed:text-twilight-950">Steady rain</button>
+      <button type="button" data-mode="downpour" aria-pressed="false"
+        class="px-5 py-2.5 rounded-full text-sm font-semibold border border-coral/40 text-coral bg-coral/10 cursor-pointer transition hover:bg-coral/25 focus-visible:outline-2 focus-visible:outline-coral aria-pressed:bg-coral aria-pressed:text-twilight-950">Downpour</button>
+    </div>
+    <p class="mt-3 text-sm text-twilight-50/50">On devices that prefer reduced motion, the rain holds still.</p>
+  </section>
+
+  <footer class="border-t border-lilac/20 py-9 pb-14 text-sm text-twilight-50/50">
+    Figures from standard meteorology references: raindrop physics (NOAA/NASA), Mawsynram rainfall record (Guinness World Records), petrichor etymology (Bear &amp; Thomas, <em>Nature</em>, 1964).
+  </footer>
+</div>
+
+<script>
+(function () {
+  var canvas = document.getElementById('rain-canvas');
+  var ctx = canvas.getContext('2d');
+  var dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var W = 0, H = 0;
+  var drops = [];
+  var splashes = [];
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // each drop gets a hue from this colorful palette
+  var hues = ['139,233,253', '184,167,255', '255,123,156', '110,243,197', '255,209,102'];
+
+  var modes = {
+    drizzle:  { count: 60,  speed: 7,  len: 10, wind: 0.5 },
+    steady:   { count: 160, speed: 13, len: 18, wind: 1.2 },
+    downpour: { count: 340, speed: 20, len: 28, wind: 2.4 }
+  };
+  var mode = modes.steady;
+
+  function resize() {
+    W = window.innerWidth;
+    H = window.innerHeight;
+    canvas.width = W * dpr;
+    canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  function makeDrop() {
+    var depth = 0.4 + Math.random() * 0.6;
+    return {
+      x: Math.random() * (W * 1.2) - W * 0.1,
+      y: Math.random() * -H,
+      depth: depth,
+      hue: hues[(Math.random() * hues.length) | 0],
+      v: (mode.speed + Math.random() * 4) * depth
+    };
+  }
+
+  function fill(n) {
+    drops.length = 0;
+    for (var i = 0; i < n; i++) {
+      var d = makeDrop();
+      d.y = Math.random() * H; // storm already falling on first frame
+      drops.push(d);
+    }
+  }
+  fill(mode.count);
+
+  function frame() {
+    // twilight sky with a faint aurora wash
+    var g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, '#2b2a5e');
+    g.addColorStop(0.55, '#1b1a47');
+    g.addColorStop(1, '#110f33');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+
+    var glow = ctx.createRadialGradient(W * 0.75, H * 0.1, 0, W * 0.75, H * 0.1, W * 0.7);
+    glow.addColorStop(0, 'rgba(255,123,156,0.10)');
+    glow.addColorStop(0.5, 'rgba(184,167,255,0.06)');
+    glow.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.lineCap = 'round';
+    for (var i = 0; i < drops.length; i++) {
+      var d = drops[i];
+      ctx.strokeStyle = 'rgba(' + d.hue + ',' + (0.15 + d.depth * 0.35) + ')';
+      ctx.lineWidth = d.depth * 1.5;
+      ctx.beginPath();
+      ctx.moveTo(d.x, d.y);
+      ctx.lineTo(d.x - mode.wind * d.depth * 2, d.y - mode.len * d.depth);
+      ctx.stroke();
+
+      if (!reduced) {
+        d.y += d.v;
+        d.x += mode.wind * d.depth;
+        if (d.y > H) {
+          if (d.depth > 0.75 && splashes.length < 60) {
+            splashes.push({ x: d.x, y: H - 2, r: 1, a: 0.55, hue: d.hue });
+          }
+          drops[i] = makeDrop();
+        }
+      }
+    }
+
+    for (var s = splashes.length - 1; s >= 0; s--) {
+      var sp = splashes[s];
+      ctx.strokeStyle = 'rgba(' + sp.hue + ',' + sp.a + ')';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.ellipse(sp.x, sp.y, sp.r * 2, sp.r * 0.6, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      sp.r += 0.7;
+      sp.a -= 0.04;
+      if (sp.a <= 0) splashes.splice(s, 1);
+    }
+
+    if (!reduced) requestAnimationFrame(frame);
+  }
+  frame();
+
+  var buttons = document.querySelectorAll('[data-mode]');
+  buttons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      buttons.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+      btn.setAttribute('aria-pressed', 'true');
+      mode = modes[btn.dataset.mode];
+      fill(mode.count);
+      if (reduced) frame();
+    });
+  });
+})();
+</script>
+</body>
+</html>
