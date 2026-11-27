@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Docker Compose Lab</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 60px auto;
+            padding: 20px;
+            background: #f1f5f9;
+        }
+
+        input, button {
+            padding: 10px;
+            margin: 5px;
+        }
+
+        li {
+            background: white;
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 8px;
+        }
+
+        li button {
+            float: right;
+            margin: -5px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Docker Compose Lab</h1>
+    <p>Three-Tier Todo Application</p>
+
+    <input id="title" placeholder="Enter a new task">
+    <button onclick="addTask()">Add Task</button>
+
+    <ul id="tasks"></ul>
+
+    <script>
+        async function loadTasks() {
+            const response = await fetch('/api/tasks');
+            const tasks = await response.json();
+
+            const list = document.getElementById('tasks');
+            list.replaceChildren();
+
+            tasks.forEach(task => {
+                const li = document.createElement('li');
+                li.textContent = task.title;
+
+                const button = document.createElement('button');
+                button.textContent = 'Delete';
+                button.onclick = () => deleteTask(task.id);
+
+                li.appendChild(button);
+                list.appendChild(li);
+            });
+        }
+
+        async function addTask() {
+            const input = document.getElementById('title');
+
+            if (!input.value.trim()) return;
+
+            const response = await fetch('/api/tasks', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    title: input.value
+                })
+            });
+
+            if (response.ok) input.value = '';
+
+            loadTasks();
+        }
+
+        async function deleteTask(id) {
+            await fetch(`/api/tasks/${id}`, {
+                method: 'DELETE'
+            });
+
+            loadTasks();
+        }
+
+        loadTasks();
+    </script>
+
+</body>
+</html>

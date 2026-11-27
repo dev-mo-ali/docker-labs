@@ -1,0 +1,169 @@
+
+services:
+
+  # ==============================
+  # Frontend
+  # ==============================
+  frontend:
+    build: ./frontend
+    ports:
+      - "8080:80"
+    volumes:
+      # Mount the whole html/ folder (not a single file) so edits show up on refresh,
+      # even when editors save by replacing the file.
+      - ./frontend/html:/usr/share/nginx/html:ro
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - edge-network       # publishes port 8080 to the host
+      - frontend-network   # talks to the backend
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # ==============================
+  # Backend
+  # ==============================
+  backend:
+    build: ./backend
+    environment:
+      DB_HOST: database
+      DB_USER: appuser
+      DB_PASSWORD: apppassword
+      DB_NAME: tododb
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+    depends_on:
+      database:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - frontend-network
+      - backend-network
+    restart: unless-stopped
+
+    cpus: 0.5
+    mem_limit: 256m
+
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://localhost:5000/api/tasks')"
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # ==============================
+  # MySQL Database
+  # ==============================
+  database:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: tododb
+      MYSQL_USER: appuser
+      MYSQL_PASSWORD: apppassword
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - 'mysql -h 127.0.0.1 -u$$MYSQL_USER -p$$MYSQL_PASSWORD $$MYSQL_DATABASE -e "SELECT 1 FROM tasks LIMIT 1"'
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+    networks:
+      - backend-network
+    restart: unless-stopped
+
+  # ==============================
+  # phpMyAdmin
+  # ==============================
+  phpmyadmin:
+    image: phpmyadmin:latest
+    ports:
+      - "127.0.0.1:8081:80"
+    environment:
+      PMA_HOST: database
+      PMA_PORT: "3306"
+    depends_on:
+      database:
+        condition: service_healthy
+    networks:
+      - edge-network       # publishes its port to the host
+      - backend-network
+    profiles:
+      - tools
+
+  # ==============================
+  # Redis
+  # ==============================
+  redis:
+    image: redis:7-alpine
+    networks:
+      - backend-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  # ==============================
+  # Redis Insight
+  # ==============================
+  redisinsight:
+    image: redis/redisinsight:latest
+    ports:
+      - "127.0.0.1:5540:5540"
+    volumes:
+      - redisinsight-data:/data
+    depends_on:
+      redis:
+        condition: service_healthy
+    networks:
+      - edge-network       # publishes its port to the host
+      - backend-network
+    profiles:
+      - tools
+
+# ==============================
+# Networks
+# ==============================
+networks:
+  # Normal bridge network: only services that publish ports join it.
+  # Published ports need at least one non-internal network to work.
+  edge-network:
+    driver: bridge
+
+  # internal: true = no route to the internet, container-to-container only.
+  frontend-network:
+    driver: bridge
+    internal: true
+
+  backend-network:
+    driver: bridge
+    internal: true
+
+# ==============================
+# Volumes
+# ==============================
+volumes:
+  mysql-data:
+  redisinsight-data:

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Docker Compose </title>
+
+    <!-- Tailwind CSS v4 (browser build, no build step required) -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.11"></script>
+</head>
+
+<body class="min-h-screen bg-slate-100 font-sans text-slate-800 antialiased">
+
+    <main class="mx-auto max-w-xl px-4 py-16">
+        <header class="mb-8 text-center">
+            <h1 class="text-3xl font-bold tracking-tight text-slate-900">Docker Compose Lab</h1>
+            <p class="mt-2 text-sm text-slate-500">Three-Tier Todo Application</p>
+            <p class="mt-4 inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 text-xs font-medium text-slate-600 shadow-sm ring-1 ring-slate-200">
+                <span class="h-2 w-2 rounded-full bg-red-500"></span>
+                Page views (Redis): <span id="visits" class="tabular-nums text-slate-900">…</span>
+            </p>
+        </header>
+
+        <section class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
+            <form id="task-form" class="flex gap-2">
+                <input
+                    id="title"
+                    placeholder="Enter a new task"
+                    autocomplete="off"
+                    class="flex-1 rounded-lg border border-slate-300 px-4 py-2.5 text-sm placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                >
+                <button
+                    type="submit"
+                    class="rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-indigo-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 active:bg-indigo-700"
+                >
+                    Add Task
+                </button>
+            </form>
+
+            <ul id="tasks" class="mt-6 space-y-2"></ul>
+
+            <p id="empty" class="mt-6 hidden text-center text-sm text-slate-400">No tasks yet. Add one above.</p>
+        </section>
+    </main>
+
+    <script>
+        async function loadTasks() {
+            const response = await fetch('/api/tasks');
+            const tasks = await response.json();
+
+            const list = document.getElementById('tasks');
+            list.replaceChildren();
+
+            document.getElementById('empty').classList.toggle('hidden', tasks.length > 0);
+
+            tasks.forEach(task => {
+                const li = document.createElement('li');
+                li.className = 'group flex items-center justify-between gap-4 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 transition hover:border-slate-300 hover:bg-white';
+
+                const span = document.createElement('span');
+                span.className = 'text-sm break-words';
+                span.textContent = task.title;
+
+                const button = document.createElement('button');
+                button.textContent = 'Delete';
+                button.className = 'shrink-0 rounded-md px-3 py-1.5 text-xs font-medium text-red-600 transition hover:bg-red-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500';
+                button.onclick = () => deleteTask(task.id);
+
+                li.append(span, button);
+                list.appendChild(li);
+            });
+        }
+
+        async function addTask() {
+            const input = document.getElementById('title');
+
+            if (!input.value.trim()) return;
+
+            const response = await fetch('/api/tasks', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    title: input.value
+                })
+            });
+
+            if (response.ok) input.value = '';
+
+            loadTasks();
+        }
+
+        async function deleteTask(id) {
+            await fetch(`/api/tasks/${id}`, {
+                method: 'DELETE'
+            });
+
+            loadTasks();
+        }
+
+        async function countVisit() {
+            const counter = document.getElementById('visits');
+
+            try {
+                const response = await fetch('/api/visits', { method: 'POST' });
+                const data = await response.json();
+                counter.textContent = response.ok ? data.visits : 'unavailable';
+            } catch {
+                counter.textContent = 'unavailable';
+            }
+        }
+
+        document.getElementById('task-form').addEventListener('submit', event => {
+            event.preventDefault();
+            addTask();
+        });
+
+        countVisit();
+        loadTasks();
+    </script>
+
+</body>
+</html>
