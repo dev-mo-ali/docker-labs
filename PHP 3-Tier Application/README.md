@@ -1,0 +1,2 @@
+# PHP 3-tier Docker Compose Lab
+Run `docker compose up -d --build` from this directory. Open http://localhost:8080. Use `docker compose ps` and `docker compose logs -f` to inspect services. `docker compose down` preserves database data; `docker compose down -v` deletes it. The .env credentials are for local training only. Only frontend publishes a host port. The database initialization script runs on first initialization of an empty data directory.

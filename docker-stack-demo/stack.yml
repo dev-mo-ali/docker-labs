@@ -1,0 +1,92 @@
+version: "3.8"
+
+services:
+
+  frontend:
+    image: nginx:alpine
+
+    ports:
+      - "8080:80"
+
+    configs:
+      - source: nginx_config
+        target: /etc/nginx/conf.d/default.conf
+
+    networks:
+      - frontend
+
+    deploy:
+      replicas: 1
+      restart_policy:
+        condition: on-failure
+
+  backend:
+    image: stack-demo-php:v1
+
+    environment:
+      DB_HOST: database
+      DB_DATABASE: demo
+      DB_USERNAME: demo
+      DB_PASSWORD: demopass
+
+    networks:
+      - frontend
+      - backend
+
+    deploy:
+      replicas: 2
+
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 256M
+
+      update_config:
+        parallelism: 1
+        delay: 10s
+
+      restart_policy:
+        condition: on-failure
+
+  database:
+    image: mysql:8.4
+
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: demo
+      MYSQL_USER: demo
+      MYSQL_PASSWORD: demopass
+
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+    configs:
+      - source: mysql_init
+        target: /docker-entrypoint-initdb.d/init.sql
+
+    networks:
+      - backend
+
+    deploy:
+      replicas: 1
+
+      placement:
+        constraints:
+          - node.role == manager
+
+networks:
+  frontend:
+    driver: overlay
+
+  backend:
+    driver: overlay
+
+volumes:
+  mysql_data:
+
+configs:
+  nginx_config:
+    file: ./nginx/default.conf
+
+  mysql_init:
+    file: ./mysql/init.sql

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Docker Task Manager</title>
+<style>body{font:16px system-ui;background:#f1f5f9;color:#172033;margin:0}main{max-width:620px;margin:60px auto;padding:28px;background:white;border-radius:14px}form,li{display:flex;gap:12px;align-items:center}input{flex:1;min-width:0;padding:12px;border:1px solid #cbd5e1;border-radius:6px}button{padding:10px 16px;border:0;border-radius:6px;background:#2563eb;color:white;cursor:pointer}ul{padding:0}li{justify-content:space-between;border-bottom:1px solid #e2e8f0;padding:12px 0}li button{background:#b91c1c}small{color:#64748b}</style></head>
+<body><main><small>DOCKER COMPOSE · THREE-TIER LAB</small><h1>Task Manager</h1><p>Nginx → PHP → MySQL</p><form id="form"><input id="title" required maxlength="255" placeholder="Enter a task"><button>Add task</button></form><p id="status" role="status"></p><ul id="tasks"></ul></main>
+<script>
+const api = '/api/tasks';
+const status = document.querySelector('#status');
+async function request(url, options) {
+    const res = await fetch(url, options);
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Request failed');
+    return data;
+}
+async function load() {
+    const tasks = await request(api);
+    const list = document.querySelector('#tasks');
+    list.replaceChildren();
+    for (const task of tasks) {
+        const li = document.createElement('li');
+        const label = document.createElement('span');
+        label.textContent = task.title;
+        const button = document.createElement('button');
+        button.textContent = 'Delete';
+        button.onclick = () => run(async () => {
+            await request(api + '?id=' + encodeURIComponent(task.id), {method:'DELETE'});
+            await load();
+        });
+        li.append(label, button); list.append(li);
+    }
+    status.textContent = tasks.length + ' task(s)';
+}
+async function run(fn) { try { await fn(); } catch (e) { status.textContent = e.message; } }
+document.querySelector('#form').onsubmit = e => {
+    e.preventDefault();
+    run(async () => {
+        const input = document.querySelector('#title');
+        await request(api, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({title:input.value})});
+        input.value = ''; await load();
+    });
+};
+run(load);
+</script></body></html>
