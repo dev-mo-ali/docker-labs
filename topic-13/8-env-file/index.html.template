@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>${APP_NAME}</title>
+  <style>
+    body { font-family: sans-serif; text-align: center; margin-top: 10vh; }
+    table { margin: 1rem auto; border-collapse: collapse; }
+    td { border: 1px solid #ccc; padding: 6px 14px; text-align: left; }
+  </style>
+</head>
+<body>
+  <h1>Environment: ${APP_ENV}</h1>
+  <table>
+    <tr><td>APP_ENV</td><td><code>${APP_ENV}</code></td></tr>
+    <tr><td>APP_NAME</td><td><code>${APP_NAME}</code></td></tr>
+    <tr><td>LOG_LEVEL</td><td><code>${LOG_LEVEL}</code></td></tr>
+    <tr><td>API_URL</td><td><code>${API_URL}</code></td></tr>
+  </table>
+</body>
+</html>
