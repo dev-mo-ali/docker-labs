@@ -1,0 +1,8 @@
+# GOOD order: rarely changing files first, often changing files last.
+# Changing server.js only invalidates the last COPY; npm install stays cached.
+FROM node:22-alpine
+WORKDIR /usr/src/app
+COPY package.json ./
+RUN npm install --omit=dev
+COPY server.js ./
+CMD ["node", "server.js"]

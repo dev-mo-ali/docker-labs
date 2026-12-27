@@ -1,0 +1,1 @@
+This file is OUTSIDE the build context (app/).

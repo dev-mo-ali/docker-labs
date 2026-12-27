@@ -1,0 +1,2 @@
+FROM nginx:alpine
+COPY ../shared.txt /usr/share/nginx/html/shared.txt
