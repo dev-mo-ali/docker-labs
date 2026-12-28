@@ -1,0 +1,34 @@
+# Profiles: optional tools that start only when you ask for them.
+# The same idea works in a Laravel project: the app and its database always run,
+# the debug and mail tools run only when needed.
+
+services:
+  web:                              # stands in for the app (in a real project: image: my-app)
+    image: nginx:alpine
+    ports:
+      - "8080:80"
+
+  mysql:                            # no profile: always starts
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: secret   # lab only; keep real passwords out of Git
+      MYSQL_DATABASE: app
+
+  phpmyadmin:                       # database UI: http://localhost:8081 (root / secret)
+    image: phpmyadmin
+    ports:
+      - "8081:80"
+    environment:
+      PMA_HOST: mysql
+    depends_on:
+      - mysql
+    profiles:
+      - debug
+
+  mailpit:                          # catches the app's test emails: http://localhost:8025
+    image: axllent/mailpit
+    ports:
+      - "8025:8025"                 # web UI
+      - "1025:1025"                 # SMTP, the app sends mail to mailpit:1025
+    profiles:
+      - development

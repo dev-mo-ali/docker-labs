@@ -1,0 +1,42 @@
+services:
+  web:
+    build:
+      context: .
+      args:
+        APP_VERSION: "2.1"          # --build-arg: for the ARG line in the Dockerfile
+    image: counter-vars:${TAG:-dev} # ${...}: filled in from .env (or "dev" if TAG is not set)
+    ports:
+      - "5001:8080"
+    environment:
+      LOG_LEVEL: debug              # -e: a variable in the container
+    env_file:
+      - web.env                     # --env-file: many variables from a file
+    depends_on:
+      redis:
+        condition: service_healthy  # wait until redis is healthy, not only started
+    deploy:
+      resources:
+        limits:
+          cpus: "0.50"
+          memory: 256M
+
+  redis:
+    image: redis:alpine
+    command: sh -c "sleep 10 && redis-server"  # demo: redis is slow to start, so the health check fails for ~10s
+    cpus: 0.50                      # short form of deploy.resources.limits (like docker run --cpus)
+    mem_limit: 256m                 # like docker run --memory
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+      start_period: 15s             # grace time to boot: failed checks here do not count toward retries
+
+  monitor:                          # optional debug tool: prints every command redis receives
+    image: redis:alpine
+    command: redis-cli -h redis monitor
+    profiles:
+      - debug                       # starts only with --profile debug
+    depends_on:
+      redis:
+        condition: service_healthy
