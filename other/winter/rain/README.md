@@ -2,7 +2,10 @@
 
 A static "Rain" web page (`index.html` + `images/`) served by nginx in a Docker container on host port **8181**.
 
-Part of the [docker-labs](../README.md) repo, next to [snow](../snow/README.md). Both apps are started together by the root [`docker-compose.yml`](../docker-compose.yml).
+Part of the [winter](../README.md) lab, next to [snow](../snow/README.md). Both apps are started together by [`../docker-compose.yml`](../docker-compose.yml).
+
+> `devmoali` is the author's Docker ID. In every command, and in `../docker-compose.yml`,
+> replace it with **your** Docker ID, or `docker push` is refused.
 
 ## Task
 
@@ -21,20 +24,22 @@ Part of the [docker-labs](../README.md) repo, next to [snow](../snow/README.md).
 | `index.html`, `images/` | The web page |
 | `Dockerfile` | Builds an nginx image with the page copied into `/usr/share/nginx/html/` |
 | `.dockerignore` | Keeps git, Docker and docs files out of the build context |
-| `../docker-compose.yml` | Root compose file; defines the `rain` service (and `snow`) |
+| `../docker-compose.yml` | The winter compose file; defines the `rain` service (and `snow`) |
 
 > nginx listens on port **80** inside the container. Port **8181** is the host port, set by `-p 8181:80` (or `ports` in compose).
 
 ## 1. Push to GitHub
 
-Run from the repo root (`docker-labs/`):
+This folder is already inside the course repo, so don't run `git init` here: that would
+make a repo inside a repo. Copy the `winter` folder somewhere outside the course repo
+first, then run these from the copy:
 
 ```bash
 git init
 git add .
 git commit -m "Rain and snow web pages with Dockerfiles and compose"
 git branch -M main
-git remote add origin https://github.com/<github-user>/docker-labs.git
+git remote add origin https://github.com/<github-user>/winter.git
 git push -u origin main
 ```
 
@@ -49,7 +54,7 @@ docker login
 docker push devmoali/rain:1.0
 ```
 
-Or from the repo root with compose (uses `build: ./rain` and `image: devmoali/rain:1.0`):
+Or from the `winter` folder with compose (uses `build: ./rain` and `image: devmoali/rain:1.0`):
 
 ```bash
 docker compose build rain
@@ -70,7 +75,7 @@ After installing Docker Engine on the server:
 docker run -d --name rain -p 8181:80 devmoali/rain:1.0
 ```
 
-Or with compose: copy the root `docker-compose.yml` to the server and run it from that folder.
+Or with compose: copy `../docker-compose.yml` to the server and run it from that folder.
 
 ```bash
 docker compose pull rain

@@ -68,4 +68,5 @@ rebuild an image.
 
 ```bash
 docker rm -f nginx-bind nginx-nobind
+git checkout -- html/index.html    # put back "Version 1" for the next run
 ```

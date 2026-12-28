@@ -75,4 +75,5 @@ Shows `version v2`.
 ```bash
 docker rm -f cache-demo
 docker rmi cache:bad cache:good
+git checkout -- server.js package.json    # put back "version v1" and the original dependencies
 ```

@@ -1,4 +1,4 @@
-# docker-labs
+# Winter: rain and snow
 
 Two static web pages, each served by nginx in its own Docker container and run together with Docker Compose.
 
@@ -6,6 +6,9 @@ Two static web pages, each served by nginx in its own Docker container and run t
 | --- | --- | --- | --- | --- |
 | Rain | [rain/](rain/README.md) | `devmoali/rain:1.0` | 8181 | `http://<server-ip>:8181` |
 | Snow | [snow/](snow/README.md) | `devmoali/snow:1.0` | 9191 | `http://<server-ip>:9191` |
+
+> `devmoali` is the author's Docker ID. Replace it with **yours** in `docker-compose.yml`
+> before you build and push, or `docker compose push` is refused.
 
 Both containers listen on port 80 inside; [`docker-compose.yml`](docker-compose.yml) maps them to the host ports above and restarts them unless stopped.
 

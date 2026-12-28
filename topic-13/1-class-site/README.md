@@ -2,7 +2,11 @@ https://devops-corse.pages.dev/docker/docker#109
 
 # Topic 13 – Dockerfile: build the class site
 
-Files: `Dockerfile` and `1-class-site/index.html`. Run commands from the `topic-13` folder.
+Files: `1-class-site/Dockerfile` and `1-class-site/index.html`.
+
+Run commands from the `topic-13` folder: that folder is the build context, so the
+Dockerfile can `COPY 1-class-site/`. Because the Dockerfile is not in the context root,
+point to it with `-f`.
 
 ## Dockerfile
 
@@ -16,7 +20,7 @@ EXPOSE 80
 
 ```bash
 # 1. Build the image
-docker build -t class-site:v1 .
+docker build -f 1-class-site/Dockerfile -t class-site:v1 .
 
 # 2. Run it
 docker run -d --name class-site -p 8080:80 class-site:v1
@@ -34,7 +38,7 @@ Edit `1-class-site/index.html` (change `v1` to `v2`) and refresh: nothing change
 Rebuild and replace the container to see the update:
 
 ```bash
-docker build -t class-site:v2 .
+docker build -f 1-class-site/Dockerfile -t class-site:v2 .
 docker rm -f class-site
 docker run -d --name class-site -p 8080:80 class-site:v2
 ```

@@ -92,7 +92,7 @@ docker run --rm localhost:5000/todo-web:2.0 whoami
 docker image inspect -f "{{json .Config.Env}}" localhost:5000/todo-web:2.0
 
 # 4. The tag is in the registry → {"name":"todo-web","tags":["2.0"]}
-curl http://localhost:5000/v2/todo-web/tags/list     # (Docker Hub: the repository's Tags page)
+curl.exe http://localhost:5000/v2/todo-web/tags/list     # Bash: curl. Docker Hub: the repository's Tags page
 
 # 5. Runs from the registry: delete the local copy, run again → "Pulling from todo-web"
 docker rm -f todo-web
@@ -100,7 +100,7 @@ docker image rm localhost:5000/todo-web:2.0
 docker run -d --name todo-web --network todo-net -p 8080:3000 -e DB_HOST=todo-db -e DB_USER=todo -e DB_PASSWORD=todo123 -e DB_NAME=todo localhost:5000/todo-web:2.0
 ```
 
-### 6. Version 2.1 keeps the tasks
+## 5. Version 2.1 keeps the tasks
 
 1. In `todo-app/server.js`, change `const TITLE = "My to-do list";` (for example to `"My to-do list v2.1"`).
 2. Build, push and replace only the web container:
@@ -115,7 +115,7 @@ docker run -d --name todo-web --network todo-net -p 8080:3000 -e DB_HOST=todo-db
 Reload the page. You should see the **new title**, the **same three tasks** and a **new container hostname**.
 The v1 test still passes: `docker rm -f todo-db`, run it again with the same volume, and the tasks are still there.
 
-## 5. Troubleshooting
+## 6. Troubleshooting
 
 | Symptom | Fix |
 |---|---|
@@ -128,7 +128,7 @@ The v1 test still passes: `docker rm -f todo-db`, run it again with the same vol
 | `npm install` runs on every build | `COPY . .` before `npm install`: copy `package.json` first |
 | Tasks gone after 2.1 | you removed the volume, or ran `todo-db` without `-v todo-data:...` |
 
-## 6. Cleanup (deletes the tasks)
+## 7. Cleanup (deletes the tasks)
 
 ```powershell
 docker rm -f todo-web todo-db registry

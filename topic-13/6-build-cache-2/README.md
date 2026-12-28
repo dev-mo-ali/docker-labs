@@ -66,4 +66,5 @@ docker build --no-cache --progress=plain -t cache2:1 .
 
 ```bash
 docker rmi cache2:1
+git checkout -- index.html Dockerfile    # put back "version v1" and the original RUN line
 ```

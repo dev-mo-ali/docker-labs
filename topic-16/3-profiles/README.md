@@ -19,13 +19,21 @@ docker compose --profile development up -d    # + mailpit     → http://localho
 Run more than one profile:
 
 ```
-docker compose \
-  --profile debug \
-  --profile development \
-  up -d
+docker compose --profile debug --profile development up -d
 ```
 
-Or set the profiles once in a variable: `COMPOSE_PROFILES=debug,development docker compose up -d`.
+Or set the profiles once in the `COMPOSE_PROFILES` variable:
+
+```powershell
+# PowerShell (stays set for this terminal; remove it with: Remove-Item Env:COMPOSE_PROFILES)
+$env:COMPOSE_PROFILES = "debug,development"
+docker compose up -d
+```
+
+```bash
+# Bash (only for this one command)
+COMPOSE_PROFILES=debug,development docker compose up -d
+```
 
 See which services each choice starts, without starting anything:
 

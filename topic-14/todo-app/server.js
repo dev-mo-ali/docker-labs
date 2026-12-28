@@ -3,7 +3,7 @@ const http = require('http');
 const os = require('os');
 const { Pool } = require('pg');
 
-const TITLE = 'My to-do list'; // change this text for the next version (2.1)
+const TITLE = 'My to-do list'; // change this text for the next version (1.1)
 const PORT = process.env.PORT || 3000;
 
 // The connection comes from environment variables: no password in the image
