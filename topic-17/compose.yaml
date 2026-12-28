@@ -1,0 +1,41 @@
+services:
+  manager:
+    image: docker:dind
+    container_name: manager
+    hostname: manager
+    privileged: true
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - manager-data:/var/lib/docker
+    networks:
+      - swarm-lab
+
+  worker1:
+    image: docker:dind
+    container_name: worker1
+    hostname: worker1
+    privileged: true
+    volumes:
+      - worker1-data:/var/lib/docker
+    networks:
+      - swarm-lab
+
+  worker2:
+    image: docker:dind
+    container_name: worker2
+    hostname: worker2
+    privileged: true
+    volumes:
+      - worker2-data:/var/lib/docker
+    networks:
+      - swarm-lab
+
+networks:
+  swarm-lab:
+    driver: bridge
+
+volumes:
+  manager-data:
+  worker1-data:
+  worker2-data:
