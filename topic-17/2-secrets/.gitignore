@@ -1,0 +1,2 @@
+# Secret files are created during the lab and must never be committed
+*.txt

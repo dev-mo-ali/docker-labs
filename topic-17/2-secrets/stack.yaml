@@ -1,0 +1,27 @@
+# Swarm stack: deploy it from inside the manager with
+#   docker stack deploy -c /lab/stack.yaml shop
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password   # the image reads the password from this file
+    secrets:
+      - db_password                                      # short syntax: /run/secrets/db_password
+
+  api:
+    image: alpine:3.20
+    command: ["sh", "-c", "echo \"api key length: $$(wc -c < /run/secrets/api-key)\"; sleep infinity"]
+    secrets:
+      - source: api_key                                  # long syntax: choose the file name and mode
+        target: api-key                                  # -> /run/secrets/api-key
+        mode: 0400
+
+  web:
+    image: nginx:alpine                                  # no secrets: nothing in /run/secrets
+
+secrets:
+  db_password:                                           # the name the services use in this file
+    external: true                                       # already created with `docker secret create`
+    name: db_password_v2                                 # its real name in Swarm (rotate: change only this line)
+  api_key:
+    file: ./api_key.txt                                  # created by `stack deploy` from this file (in the manager)

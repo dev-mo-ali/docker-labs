@@ -30,7 +30,9 @@ commands, with the Bash versions where they differ.
 | 16 | [Compose: counter app](topic-16/1-counter-app/README.md) | `compose.yaml`, services, networks, volumes |
 | 16 | [Compose keys and variables](topic-16/2-compose-keys-and-vars/README.md) | `healthcheck`, `depends_on`, limits, `.env`, `env_file` |
 | 16 | [Compose profiles](topic-16/3-profiles/README.md) | optional services with `--profile` |
-| 17 | [Docker Swarm](topic-17/README.md) | a 3-node cluster with Docker-in-Docker, services, failover |
+| 17 | [Docker Swarm](topic-17/1-swarm/README.md) | a 3-node cluster with Docker-in-Docker, services, failover |
+| 17 | [Swarm secrets](topic-17/2-secrets/README.md) | `docker secret`, `/run/secrets`, `_FILE` variables, rotation, stack vs Compose secrets |
+| 17 | [Docker stack](topic-17/3-stack/README.md) | `docker stack deploy`, overlay networks, configs, service DNS, rolling updates, rollback, placement |
 
 ## Extra projects (`other/`)
 

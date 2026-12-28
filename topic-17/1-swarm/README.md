@@ -24,7 +24,7 @@ Each node keeps its engine data (images, Swarm state) in its own volume
 You run Swarm commands **inside** the manager with `docker exec manager docker ...`.
 The `docker` on your own machine only starts and stops the three node containers.
 
-Run all commands from the `topic-17` folder.
+Run all commands from the `topic-17/1-swarm` folder.
 
 > Lab only: the nodes run as `privileged` containers, which is what Docker-in-Docker needs.
 > Don't use this setup on a shared or production machine.

@@ -1,0 +1,13 @@
+# Plain Docker Compose on your own machine (no Swarm), to compare with stack.yaml.
+# The "secret" is only a bind mount of ./password.txt: there is no encrypted store.
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+    secrets:
+      - db_password
+
+secrets:
+  db_password:
+    file: ./password.txt
