@@ -1,0 +1,24 @@
+services:
+  web:
+    build: .                      # build the image from the Dockerfile in this folder
+    ports:
+      - "5001:8080"               # host port 5001 -> container port 8080
+    networks:
+      - counter-net
+    depends_on:
+      - redis                     # start redis before web
+    restart: unless-stopped
+
+  redis:
+    image: redis:alpine           # pull this image from Docker Hub
+    command: redis-server --appendonly yes
+    networks:
+      - counter-net
+    volumes:
+      - counter-vol:/data         # keep the Redis data in a named volume
+
+networks:
+  counter-net:
+
+volumes:
+  counter-vol:
