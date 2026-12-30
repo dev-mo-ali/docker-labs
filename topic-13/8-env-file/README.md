@@ -27,37 +27,37 @@ docker build -t envdemo:1 .
 ## 2. Run one container per environment
 
 ```bash
-docker run -d --name env-dev     --env-file .env.development -p 8081:80 envdemo:1
-docker run -d --name env-staging --env-file .env.staging     -p 8082:80 envdemo:1
-docker run -d --name env-prod    --env-file .env.production  -p 8083:80 envdemo:1
+docker run -d --name env-dev     --env-file .env.development -p 13880:80 envdemo:1
+docker run -d --name env-staging --env-file .env.staging     -p 13881:80 envdemo:1
+docker run -d --name env-prod    --env-file .env.production  -p 13882:80 envdemo:1
 ```
 
-- http://localhost:8081 -> development
-- http://localhost:8082 -> staging
-- http://localhost:8083 -> production
+- http://localhost:13880 -> development
+- http://localhost:13881 -> staging
+- http://localhost:13882 -> production
 
 Same image, different page.
 
 ```bash
-curl http://localhost:8081
-curl http://localhost:8083
+curl http://localhost:13880
+curl http://localhost:13882
 ```
 
 ## 3. Run without an env file (Dockerfile defaults)
 
 ```bash
-docker run -d --name env-default -p 8084:80 envdemo:1
+docker run -d --name env-default -p 13883:80 envdemo:1
 ```
 
-http://localhost:8084 -> the defaults from the Dockerfile `ENV`: `development`, `EnvDemo`, `info`.
+http://localhost:13883 -> the defaults from the Dockerfile `ENV`: `development`, `EnvDemo`, `info`.
 
 ## 4. Priority: -e beats --env-file beats Dockerfile ENV
 
 ```bash
-docker run -d --name env-override --env-file .env.production -e LOG_LEVEL=debug -p 8085:80 envdemo:1
+docker run -d --name env-override --env-file .env.production -e LOG_LEVEL=debug -p 13884:80 envdemo:1
 ```
 
-http://localhost:8085 -> production, but `LOG_LEVEL` is `debug`.
+http://localhost:13884 -> production, but `LOG_LEVEL` is `debug`.
 
 ## 5. The env files are not in the image
 
@@ -71,10 +71,10 @@ Only `index.html.template`. `.dockerignore` removes `.env*` from the build conte
 
 ```bash
 docker build --build-arg APP_ENV=staging -t envdemo:staging .
-docker run -d --name env-build -p 8086:80 envdemo:staging
+docker run -d --name env-build -p 13885:80 envdemo:staging
 ```
 
-http://localhost:8086 -> `APP_ENV` is `staging` without any env file.
+http://localhost:13885 -> `APP_ENV` is `staging` without any env file.
 
 ## 7. Inspect
 

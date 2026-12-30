@@ -47,10 +47,10 @@ docker build -f docker/Dockerfile -t build-site:1 ./html
 ## 3. Run and check
 
 ```bash
-docker run -d --name build-site -p 8080:80 build-site:1
+docker run -d --name build-site -p 13280:80 build-site:1
 ```
 
-Open http://localhost:8080 (or `curl http://localhost:8080`).
+Open http://localhost:13280 (or `curl http://localhost:13280`).
 
 ## 4. Cleanup
 

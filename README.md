@@ -46,7 +46,22 @@ commands, with the Bash versions where they differ.
 
 ## Before you start a lab
 
-- Ports clash between labs (8080 is used a lot). Do the **Cleanup** step of one lab
-  before you start the next.
+- Topics 10 to 17 each use their own host ports, so their labs can run at the same
+  time. The rule: the first two digits are the topic, the third is the lab.
+
+  | Topic | Host ports |
+  |---|---|
+  | 10 | 10080, 10081 |
+  | 11 | 11080 |
+  | 12 | 12005, 12006 |
+  | 13 | 13180 (lab 1), 13280 (2), 13380-13381 (3), 13480-13481 (4), 13580 (5), 13680 (6), 13780-13781 (7), 13880-13885 (8) |
+  | 14 | 14080 |
+  | 15 | 15080 (app), 15000 (local registry) |
+  | 16 | 16180 (lab 1), 16280 (2), 16380-16383 (3) |
+  | 17 | 17180 (1-swarm), 17380 (3-stack) |
+
+  The to-do labs of topics 11, 14 and 15 also name their containers, network and
+  volume per topic (`t11-todo-web`, `t14-todo-db`, `t15-todo-net`, ...), so they
+  don't clash either.
 - In PowerShell use `curl.exe`, not `curl` (that is an alias for `Invoke-WebRequest`).
 - The passwords in these labs are for local training only.

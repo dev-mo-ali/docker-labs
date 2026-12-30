@@ -12,8 +12,8 @@ to run optional tools only when you need them.
 
 ```
 docker compose up -d                          # web + mysql only
-docker compose --profile debug up -d          # + phpmyadmin  → http://localhost:8081
-docker compose --profile development up -d    # + mailpit     → http://localhost:8025
+docker compose --profile debug up -d          # + phpmyadmin  → http://localhost:16381
+docker compose --profile development up -d    # + mailpit     → http://localhost:16382
 ```
 
 Run more than one profile:

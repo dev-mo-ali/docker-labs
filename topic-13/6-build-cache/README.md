@@ -64,8 +64,8 @@ docker build --no-cache --progress=plain -f Dockerfile.good -t cache:good .
 ## 7. Check the result
 
 ```bash
-docker run -d --name cache-demo -p 8088:8080 cache:good
-curl http://localhost:8088
+docker run -d --name cache-demo -p 13680:8080 cache:good
+curl http://localhost:13680
 ```
 
 Shows `version v2`.

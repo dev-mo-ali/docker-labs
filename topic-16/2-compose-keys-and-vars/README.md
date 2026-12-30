@@ -9,7 +9,7 @@ Topic 16 lab: more Compose keys and variables, on the counter app.
 docker compose config          # the final file: image: counter-vars:2.1, LOG_LEVEL: debug
 docker compose up --detach --build   # waits ~10s at "redis Waiting", then starts web
 docker compose ps              # redis shows "healthy"
-curl http://localhost:5001     # ... version=2.1 mode=development log=debug
+curl http://localhost:16280     # ... version=2.1 mode=development log=debug
 docker stats                   # live CPU / memory use; MEM LIMIT shows 256MiB (Ctrl+C to exit)
 docker compose down --rmi all
 ```
@@ -64,7 +64,7 @@ Start it only when you need it:
 
 ```
 docker compose --profile debug up -d   # web, redis and monitor
-docker compose logs -f monitor         # in another terminal: curl http://localhost:5001
+docker compose logs -f monitor         # in another terminal: curl http://localhost:16280
                                        # each request shows up as "INCR" "hits"
 docker compose --profile debug down
 ```

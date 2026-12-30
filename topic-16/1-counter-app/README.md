@@ -10,10 +10,10 @@ their volume, and **one command** starts them.
 | Cache | service `redis` | `redis:alpine` image, saves its data to disk (`--appendonly yes`) |
 | Network | `counter-net` | both services join it, so `web` reaches Redis by the name `redis` |
 | Volume | `counter-vol` | mounted at `/data` in `redis`, keeps the hit count |
-| Host port | `5001` | http://localhost:5001 → `web:8080` |
+| Host port | `16180` | http://localhost:16180 → `web:8080` |
 
 ```
- browser ──► localhost:5001 ──► web:8080 ──(counter-net, DNS "redis")──► redis:6379
+ browser ──► localhost:16180 ──► web:8080 ──(counter-net, DNS "redis")──► redis:6379
                                                                             │
                                                                      counter-vol volume
 ```
@@ -29,7 +29,7 @@ services:
   web:
     build: .                 # build the image from the Dockerfile in this folder
     ports:
-      - "5001:8080"          # host 5001 -> container 8080
+      - "16180:8080"          # host 16180 -> container 8080
     networks: [counter-net]
     depends_on: [redis]      # start redis first (it does not wait until redis is ready)
     restart: unless-stopped
@@ -64,8 +64,8 @@ Compose prefixes everything with the project name (the folder name): the contain
 ## 3. Use it
 
 ```powershell
-curl.exe http://localhost:5001      # Bash: curl
-curl.exe http://localhost:5001
+curl.exe http://localhost:16180      # Bash: curl
+curl.exe http://localhost:16180
 ```
 
 ```
@@ -93,11 +93,11 @@ docker volume ls                # 1-counter-app_counter-vol
 ```powershell
 docker compose down             # removes the containers and the network, keeps the volume
 docker compose up --detach
-curl.exe http://localhost:5001  # seen 3 times: the count is still there
+curl.exe http://localhost:16180  # seen 3 times: the count is still there
 
 docker compose down --volumes   # also removes counter-vol
 docker compose up --detach
-curl.exe http://localhost:5001  # seen 1 times: a new, empty volume
+curl.exe http://localhost:16180  # seen 1 times: a new, empty volume
 ```
 
 ## 5. Change the code
@@ -109,14 +109,14 @@ The code is baked into the image, so a change needs a rebuild:
 
 ```powershell
 docker compose up --detach --build
-curl.exe http://localhost:5001  # new text, the count goes on
+curl.exe http://localhost:16180  # new text, the count goes on
 ```
 
 ## 6. Troubleshooting
 
 | Symptom | Fix |
 |---|---|
-| `port is already allocated` | something else uses 5001. Change `"5001:8080"` to another host port, e.g. `"5002:8080"` |
+| `port is already allocated` | something else uses 16180. Change `"16180:8080"` to another host port, e.g. `"16181:8080"` |
 | `redis.exceptions.ConnectionError` in `docker compose logs web` | Redis was not ready yet. `restart: unless-stopped` restarts `web`; or run `docker compose restart web` |
 | `Error -2 connecting to redis:6379. Name does not resolve` | `web` and `redis` are not on the same network. Check the `networks` lines |
 | Old text after editing `app.py` | you forgot `--build` |

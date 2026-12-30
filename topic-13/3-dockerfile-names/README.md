@@ -38,12 +38,12 @@ Same context (`./web-app`), different instruction file.
 ## 2. Run both
 
 ```bash
-docker run -d --name names-dev  -p 8081:80 names-app:dev
-docker run -d --name names-prod -p 8082:80 names-app:prod
+docker run -d --name names-dev  -p 13380:80 names-app:dev
+docker run -d --name names-prod -p 13381:80 names-app:prod
 ```
 
-- http://localhost:8081 -> blue "DEV image"
-- http://localhost:8082 -> green "PROD image"
+- http://localhost:13380 -> blue "DEV image"
+- http://localhost:13381 -> green "PROD image"
 
 ## 3. Cleanup
 

@@ -12,9 +12,9 @@ the container's current state as a **new image**:
 | Piece | Name | Details |
 |---|---|---|
 | Base image | `nginx:alpine` | the original read-only layers |
-| First container | `webserver` | port `5005` → `80`, we change its home page |
+| First container | `webserver` | port `12005` → `80`, we change its home page |
 | Image v1 | `my-nginx:v1` | committed from `webserver` |
-| Second container | `web2` | port `5006` → `80`, started from `my-nginx:v1` |
+| Second container | `web2` | port `12006` → `80`, started from `my-nginx:v1` |
 | Image v2 | `my-nginx:v2` | committed from `web2` with `--change` |
 
 ## How it works
@@ -43,11 +43,11 @@ the container's current state as a **new image**:
 ## 1. Run and change the container
 
 ```powershell
-docker run -d --name webserver -p 5005:80 nginx:alpine
+docker run -d --name webserver -p 12005:80 nginx:alpine
 
 docker exec webserver sh -c "echo '<h1>Saved with docker commit</h1>' > /usr/share/nginx/html/index.html"
 
-curl.exe localhost:5005          # <h1>Saved with docker commit</h1>
+curl.exe localhost:12005          # <h1>Saved with docker commit</h1>
 
 docker diff webserver            # the files in the writable layer
 ```
@@ -85,12 +85,12 @@ CREATED BY **doesn't show your change**, so nobody can tell from the image what 
 ```powershell
 docker rm -f webserver
 
-docker run -d --name web2 -p 5006:80 my-nginx:v1
+docker run -d --name web2 -p 12006:80 my-nginx:v1
 
-curl.exe localhost:5006          # <h1>Saved with docker commit</h1>
+curl.exe localhost:12006          # <h1>Saved with docker commit</h1>
 ```
 
-Open http://localhost:5006 in a browser. The change survived the removal of `webserver`.
+Open http://localhost:12006 in a browser. The change survived the removal of `webserver`.
 **Keep `web2` running** for the next exercise.
 
 ## 4. Options of `docker commit`
@@ -114,11 +114,11 @@ The image keeps the container's start command, environment variables and
 exposed ports. For example:
 
 ```powershell
-docker run -d --name demo -e COLOR=blue alpine sleep 1d
-docker commit demo my-alpine:blue
+docker run -d --name commit-demo -e COLOR=blue alpine sleep 1d
+docker commit commit-demo my-alpine:blue
 docker run --rm my-alpine:blue env | Select-String COLOR   # COLOR=blue  (Bash: | grep COLOR)
 docker inspect --format '{{.Config.Cmd}}' my-alpine:blue   # [sleep 1d]
-docker rm -f demo
+docker rm -f commit-demo
 docker image rm my-alpine:blue
 ```
 
@@ -170,7 +170,7 @@ Don't use commit for real images. Version 2 of the to-do app (Topic 15)
 | Symptom | Fix |
 |---|---|
 | `container name already in use` | `docker rm -f webserver` (or `web2`), then rerun |
-| `port is already allocated` | something else uses 5005/5006. Use another host port, e.g. `-p 5007:80` |
+| `port is already allocated` | something else uses 12005/12006. Use another host port, e.g. `-p 12007:80` |
 | `curl` prints an HTML object or asks for parameters | in PowerShell use `curl.exe` |
 | New image shows `<none>` in `docker image ls` | you forgot the `name:tag` at the end of `docker commit`. Run `docker tag <id> my-nginx:v1` |
 | `No such container` when committing | the container was already removed. You can commit a stopped container, not a removed one |

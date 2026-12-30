@@ -12,17 +12,17 @@ In every command, replace `yourname` with **your Docker ID**.
 |---|---|---|
 | App source | `todo-app/` | Node.js 22 + `pg`, listens on `3000` |
 | Image | `yourname/todo-web:1.0` | the name says where to push it |
-| Network | `todo-net` | both containers join it |
-| Volume | `todo-data` | the database files |
-| Database | `todo-db` | `postgres:17-alpine`, **no published port** |
-| Web app | `todo-web` | from Docker Hub, port `8080` → `3000` |
+| Network | `t14-todo-net` | both containers join it |
+| Volume | `t14-todo-data` | the database files |
+| Database | `t14-todo-db` | `postgres:17-alpine`, **no published port** |
+| Web app | `t14-todo-web` | from Docker Hub, port `14080` → `3000` |
 
 ```
  todo-app/ ──docker build──► yourname/todo-web:1.0 ──docker push──► Docker Hub
-                                                                        │
- browser ──► localhost:8080 ──► todo-web:3000 ◄──────docker run (pull)──┘
-                                     │ (todo-net, DNS "todo-db")
-                                  todo-db:5432 ── todo-data volume
+                                                                         │
+ browser ──► localhost:14080 ──► t14-todo-web:3000 ◄──docker run (pull)──┘
+                                     │ (t14-todo-net, DNS "t14-todo-db")
+                                  t14-todo-db:5432 ── t14-todo-data volume
 ```
 
 Files:
@@ -91,17 +91,17 @@ Remove the local copy, so `docker run` has to **pull from Docker Hub**:
 ```powershell
 docker rmi yourname/todo-web:1.0
 
-docker network create todo-net
-docker volume create todo-data
+docker network create t14-todo-net
+docker volume create t14-todo-data
 
-docker run -d --name todo-db --network todo-net -v todo-data:/var/lib/postgresql/data -e POSTGRES_DB=todo -e POSTGRES_USER=todo -e POSTGRES_PASSWORD=todopass postgres:17-alpine
+docker run -d --name t14-todo-db --network t14-todo-net -v t14-todo-data:/var/lib/postgresql/data -e POSTGRES_DB=todo -e POSTGRES_USER=todo -e POSTGRES_PASSWORD=todopass postgres:17-alpine
 
-docker run -d --name todo-web --network todo-net -p 8080:3000 -e DB_HOST=todo-db -e DB_USER=todo -e DB_PASSWORD=todopass -e DB_NAME=todo yourname/todo-web:1.0
+docker run -d --name t14-todo-web --network t14-todo-net -p 14080:3000 -e DB_HOST=t14-todo-db -e DB_USER=todo -e DB_PASSWORD=todopass -e DB_NAME=todo yourname/todo-web:1.0
 ```
 
 The second `run` prints `Unable to find image ... locally`, then `Pulling from yourname/todo-web`.
 
-Open http://localhost:8080 and add three tasks.
+Open http://localhost:14080 and add three tasks.
 
 ## 5. Checks
 
@@ -110,7 +110,7 @@ docker image ls yourname/todo-web                       # pulled back from Docke
 docker run --rm yourname/todo-web:1.0 whoami             # node  (not root)
 docker inspect -f "{{.Config.Env}}" yourname/todo-web:1.0   # no password in the image
 docker image inspect -f "{{.RepoDigests}}" yourname/todo-web:1.0  # same digest as the push
-docker port todo-db                                      # no output: DB not published
+docker port t14-todo-db                                      # no output: DB not published
 ```
 
 ## 6. Exercise: push version 1.1
@@ -122,11 +122,11 @@ docker port todo-db                                      # no output: DB not pub
 docker build -t yourname/todo-web:1.1 ./todo-app
 docker push yourname/todo-web:1.1       # only the server.js layer is pushed
 
-docker rm -f todo-web
-docker run -d --name todo-web --network todo-net -p 8080:3000 -e DB_HOST=todo-db -e DB_USER=todo -e DB_PASSWORD=todopass -e DB_NAME=todo yourname/todo-web:1.1
+docker rm -f t14-todo-web
+docker run -d --name t14-todo-web --network t14-todo-net -p 14080:3000 -e DB_HOST=t14-todo-db -e DB_USER=todo -e DB_PASSWORD=todopass -e DB_NAME=todo yourname/todo-web:1.1
 ```
 
-Reload the page: new title, **same tasks** (they live in `todo-data`). Docker
+Reload the page: new title, **same tasks** (they live in `t14-todo-data`). Docker
 Hub now shows tags `1.0` and `1.1`.
 
 ## 7. Commands
@@ -147,16 +147,16 @@ Hub now shows tags `1.0` and `1.1`.
 | `denied: requested access to the resource is denied` | the name doesn't start with **your** Docker ID, or you aren't logged in: `docker login` |
 | `An image does not exist locally with the tag` | build or `docker tag` with the exact name first |
 | `unauthorized: incorrect username or password` | with 2FA on, log in with a **personal access token** (Account settings → Personal access tokens) |
-| Page says `No answer from the database` | `todo-db` isn't running or still starting: `docker logs todo-db`, check the `DB_*` values |
-| `port is already allocated` | Topic 11 still runs on 8080: remove its containers, or use `-p 8081:3000` |
+| Page says `No answer from the database` | `t14-todo-db` isn't running or still starting: `docker logs t14-todo-db`, check the `DB_*` values |
+| `port is already allocated` | something else uses 14080. Stop it or use `-p 14081:3000` |
 | `run` didn't pull | the local copy is still there: `docker rmi yourname/todo-web:1.0` first |
 
 ## 9. Cleanup
 
 ```powershell
-docker rm -f todo-web todo-db
-docker volume rm todo-data
-docker network rm todo-net
+docker rm -f t14-todo-web t14-todo-db
+docker volume rm t14-todo-data
+docker network rm t14-todo-net
 docker rmi yourname/todo-web:1.0 yourname/todo-web:1.1
 ```
 

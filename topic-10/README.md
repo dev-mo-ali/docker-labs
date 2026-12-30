@@ -15,19 +15,19 @@ Run all commands from the `topic-10` folder.
 PowerShell:
 
 ```powershell
-docker run -d --name nginx-bind -p 8080:80 -v "${PWD}/html:/usr/share/nginx/html:ro" nginx
+docker run -d --name nginx-bind -p 10080:80 -v "${PWD}/html:/usr/share/nginx/html:ro" nginx
 ```
 
 Bash / Git Bash:
 
 ```bash
-docker run -d --name nginx-bind -p 8080:80 -v "$(pwd)/html:/usr/share/nginx/html:ro" nginx
+docker run -d --name nginx-bind -p 10080:80 -v "$(pwd)/html:/usr/share/nginx/html:ro" nginx
 ```
 
 - `-v host_path:container_path` = bind mount
 - `:ro` = read-only inside the container (the host stays the source of truth)
 
-Open http://localhost:8080 – you see **Version 1**.
+Open http://localhost:10080 – you see **Version 1**.
 
 ## 2. Prove immediate updates
 
@@ -57,10 +57,10 @@ The `Type` is `bind` and `Source` is your host folder.
 ## 4. Contrast: no bind mount (baked-in default page)
 
 ```bash
-docker run -d --name nginx-nobind -p 8081:80 nginx
+docker run -d --name nginx-nobind -p 10081:80 nginx
 ```
 
-Open http://localhost:8081 – the default "Welcome to nginx!" page. Your host
+Open http://localhost:10081 – the default "Welcome to nginx!" page. Your host
 edits have no effect here. To change it you would have to `docker cp` or
 rebuild an image.
 

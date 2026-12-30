@@ -25,12 +25,12 @@ docker images multi
 ## 3. Run both
 
 ```bash
-docker run -d --name multi-prod   -p 8089:80   multi:prod
-docker run -d --name multi-single -p 8090:8080 multi:single
+docker run -d --name multi-prod   -p 13780:80   multi:prod
+docker run -d --name multi-single -p 13781:8080 multi:single
 ```
 
-- http://localhost:8089 (Nginx, small image)
-- http://localhost:8090 (Node.js, big image)
+- http://localhost:13780 (Nginx, small image)
+- http://localhost:13781 (Node.js, big image)
 
 Both show the same Vue page with a working counter button.
 

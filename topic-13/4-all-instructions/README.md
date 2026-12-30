@@ -19,12 +19,12 @@ docker build --progress=plain --no-cache --build-arg BUILT_BY=Ali -t all-instruc
 ## 2. Run
 
 ```bash
-docker run -d --name demo -p 8085:8080 all-instructions:1
-docker run -d --name demo-prod -e APP_ENV=production -e APP_NAME=ProdName -p 8086:8080 all-instructions:1
+docker run -d --name demo -p 13480:8080 all-instructions:1
+docker run -d --name demo-prod -e APP_ENV=production -e APP_NAME=ProdName -p 13481:8080 all-instructions:1
 ```
 
-- http://localhost:8085 -> `DemoName`, `demo`, built by `Ali`
-- http://localhost:8086 -> `ProdName`, `production`, built by `Ali`
+- http://localhost:13480 -> `DemoName`, `demo`, built by `Ali`
+- http://localhost:13481 -> `ProdName`, `production`, built by `Ali`
 
 ## 3. Inspect
 

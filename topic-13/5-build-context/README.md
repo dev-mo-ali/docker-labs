@@ -32,10 +32,10 @@ docker run --rm ctx:1 ls -A /usr/share/nginx/html
 ## 2. Run the site
 
 ```bash
-docker run -d --name ctx-site -p 8087:80 ctx:1
+docker run -d --name ctx-site -p 13580:80 ctx:1
 ```
 
-Open http://localhost:8087
+Open http://localhost:13580
 
 ## 3. Without .dockerignore
 

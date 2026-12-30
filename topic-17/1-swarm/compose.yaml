@@ -5,7 +5,8 @@ services:
     hostname: manager
     privileged: true
     ports:
-      - "127.0.0.1:8080:8080"
+      - "127.0.0.1:17180:17180"   # 1-swarm: the web service
+      - "127.0.0.1:17380:17380"   # 3-stack: the shop proxy
     volumes:
       - manager-data:/var/lib/docker
     networks:

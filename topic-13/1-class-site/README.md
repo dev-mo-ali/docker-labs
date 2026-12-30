@@ -23,9 +23,9 @@ EXPOSE 80
 docker build -f 1-class-site/Dockerfile -t class-site:v1 .
 
 # 2. Run it
-docker run -d --name class-site -p 8080:80 class-site:v1
+docker run -d --name class-site -p 13180:80 class-site:v1
 
-# 3. Open http://localhost:8080  -> "Welcome to the Class Site v1"
+# 3. Open http://localhost:13180  -> "Welcome to the Class Site v1"
 
 # 4. Inspect the image and its layers
 docker images class-site
@@ -40,7 +40,7 @@ Rebuild and replace the container to see the update:
 ```bash
 docker build -f 1-class-site/Dockerfile -t class-site:v2 .
 docker rm -f class-site
-docker run -d --name class-site -p 8080:80 class-site:v2
+docker run -d --name class-site -p 13180:80 class-site:v2
 ```
 
 ## Cleanup

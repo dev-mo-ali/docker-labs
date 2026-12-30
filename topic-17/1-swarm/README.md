@@ -6,7 +6,7 @@ becomes the **manager**, two become **workers**.
 
 | Node | Container | Role | Notes |
 |---|---|---|---|
-| `manager` | `manager` | manager | publishes `127.0.0.1:8080` → `8080` on the host |
+| `manager` | `manager` | manager | publishes `127.0.0.1:17180` → `17180` and `127.0.0.1:17380` → `17380` (for [3-stack](../3-stack/README.md)) on the host |
 | `worker1` | `worker1` | worker | |
 | `worker2` | `worker2` | worker | |
 
@@ -15,7 +15,7 @@ Each node keeps its engine data (images, Swarm state) in its own volume
 (`manager-data`, `worker1-data`, `worker2-data`).
 
 ```
- browser ──► localhost:8080 ──► manager:8080 ──(ingress routing mesh)──► web task on any node
+ browser ──► localhost:17180 ──► manager:17180 ──(ingress routing mesh)──► web task on any node
                                    │
                     ┌──────────────┼──────────────┐
                  manager        worker1        worker2      (each runs its own dockerd)
@@ -92,17 +92,17 @@ Node commands only work on a manager. `docker exec worker1 docker node ls` fails
 ## 5. Deploy a service
 
 ```powershell
-docker exec manager docker service create --name web --replicas 3 --publish 8080:80 nginx:alpine
+docker exec manager docker service create --name web --replicas 3 --publish 17180:80 nginx:alpine
 
 docker exec manager docker service ls        # web  replicated  3/3
 docker exec manager docker service ps web    # one task per node (usually)
 ```
 
-Open http://localhost:8080: the nginx welcome page.
+Open http://localhost:17180: the nginx welcome page.
 
 - A **service** is the wanted state ("3 nginx replicas"). Swarm starts one **task**
   (container) per replica and spreads them over the nodes.
-- `--publish 8080:80` opens port 8080 on **every** node (the routing mesh). The
+- `--publish 17180:80` opens port 17180 on **every** node (the routing mesh). The
   host reaches it through the manager, and the mesh forwards the request to a task
   on any node.
 
@@ -126,7 +126,7 @@ docker exec manager docker service ps web    # the task on worker1 is "Shutdown"
 ```
 
 The service still shows `3/3`: Swarm keeps the wanted number of replicas by starting
-the lost task on another node. The page at http://localhost:8080 keeps working.
+the lost task on another node. The page at http://localhost:17180 keeps working.
 
 Bring the node back:
 
@@ -164,8 +164,8 @@ docker exec manager docker service ps web
 | `Cannot connect to the Docker daemon` in `docker exec manager docker ...` | the inner engine is still starting. Wait a few seconds and try again |
 | `This node is already part of a swarm` | it already joined (the state is kept in the volume). Skip the step, or `docker exec <node> docker swarm leave --force` first |
 | `join` hangs or times out | the manager isn't initialized yet, or you used the wrong token. Run step 2 again, then get a new token |
-| `port is already allocated` on `docker compose up` | something else uses 8080 (an earlier topic). Remove it, or change the `ports` line in `compose.yaml` |
-| Page doesn't open, but `service ls` shows `3/3` | the published port must be `8080`, the port that `compose.yaml` maps on the manager |
+| `port is already allocated` on `docker compose up` | something else uses 17180 or 17380. Remove it, or change the `ports` line in `compose.yaml` |
+| Page doesn't open, but `service ls` shows `3/3` | the published port must be `17180`, a port that `compose.yaml` maps on the manager |
 | A service stays `0/3` | the nodes pull `nginx:alpine` themselves. Check their internet access: `docker exec manager docker service ps web --no-trunc` shows the error |
 
 ## 9. Cleanup

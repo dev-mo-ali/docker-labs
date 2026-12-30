@@ -6,7 +6,7 @@ services, networks, volumes, configs and secrets of an app in one YAML file
 (the Compose format), and `docker stack deploy` creates them in the Swarm.
 
 ```
- browser ──► localhost:8080 ──► proxy (nginx, 2 replicas) ──► app (whoami, 3 replicas)
+ browser ──► localhost:17380 ──► proxy (nginx, 2 replicas) ──► app (whoami, 3 replicas)
                                  frontend + backend           backend
                                                               redis (1 replica, on the manager, volume)
 ```
@@ -21,8 +21,9 @@ that served the request (`Hostname:`) and a name we choose (`Name:`). That makes
 balancing and updates easy to see.
 
 **Before you start:** the 3-node Swarm from [1-swarm](../1-swarm/README.md) must be
-running (its steps 1 to 4), and nothing else may publish port 8080 in it (remove the
-`web` service of 1-swarm: `docker exec manager docker service rm web`). Check it:
+running (its steps 1 to 4), and its service list should be empty (remove the `web`
+service of 1-swarm: `docker exec manager docker service rm web`). The manager maps port
+17380 to your host for this lab. Check it:
 
 ```powershell
 docker exec manager docker node ls          # manager, worker1, worker2: Ready
@@ -60,7 +61,7 @@ services:
   proxy:
     image: nginx:alpine
     ports:
-      - "8080:80"                 # routing mesh: 8080 on every node
+      - "17380:80"                # routing mesh: 17380 on every node
     configs:
       - source: nginx_conf
         target: /etc/nginx/conf.d/default.conf
@@ -127,7 +128,7 @@ docker exec manager docker stack ps shop             # every task, and the node 
 ```
 ID             NAME         MODE         REPLICAS   IMAGE                  PORTS
 xn8d400yi4xe   shop_app     replicated   3/3        traefik/whoami:v1.10
-4bm0nafwx5rn   shop_proxy   replicated   2/2        nginx:alpine           *:8080->80/tcp
+4bm0nafwx5rn   shop_proxy   replicated   2/2        nginx:alpine           *:17380->80/tcp
 qj0eswgjxtrm   shop_redis   replicated   1/1        redis:7-alpine
 ```
 
@@ -147,13 +148,13 @@ service → one `app` task.
 PowerShell:
 
 ```powershell
-1..6 | ForEach-Object { curl.exe -s localhost:8080 | Select-String "Hostname" }
+1..6 | ForEach-Object { curl.exe -s localhost:17380 | Select-String "Hostname" }
 ```
 
 Bash / Git Bash:
 
 ```bash
-for i in 1 2 3 4 5 6; do curl -s localhost:8080 | grep Hostname; done
+for i in 1 2 3 4 5 6; do curl -s localhost:17380 | grep Hostname; done
 ```
 
 ```
@@ -349,7 +350,7 @@ networks are still being removed: see troubleshooting.)
 | `open /lab/stack.yaml: no such file or directory` | the file must be inside the manager. Run the `docker cp` commands of step 2 (Git Bash: `export MSYS_NO_PATHCONV=1` first) |
 | `open /lab/nginx.conf: no such file or directory` | the config `file:` is read next to the stack file, in the manager: `docker cp nginx.conf manager:/lab/nginx.conf` |
 | `this node is not a swarm manager` | run `stack deploy` in `manager`, and finish 1-swarm steps 1 to 4 first |
-| `port '8080' is already in use by service 'web'` | remove the 1-swarm service: `docker exec manager docker service rm web` |
+| `port '17380' is already in use by service '...'` | another service publishes 17380: find it with `docker exec manager docker service ls` and remove it |
 | A service stays `0/n`, tasks `Preparing` | the node is still pulling the image. Wait. `docker service ps <name> --no-trunc` shows pull errors |
 | `network shop_backend ... has active endpoints` / `not found` on deploy right after `stack rm` | the old stack is still being removed. Wait a few seconds and deploy again |
 | `curl` gets `502 Bad Gateway` | the `app` tasks are not running yet (`docker stack services shop`) |

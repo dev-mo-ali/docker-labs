@@ -1,13 +1,13 @@
 # Swarm stack: deploy it from inside the manager with
 #   docker stack deploy -c /lab/stack.yaml shop
 #
-#   browser ──► :8080 ──► proxy (nginx, 2 replicas) ──► app (whoami, 3 replicas)
+#   browser ──► :17380 ──► proxy (nginx, 2 replicas) ──► app (whoami, 3 replicas)
 #                              frontend network          backend network ──► redis (1, on the manager)
 services:
   proxy:
     image: nginx:alpine
     ports:
-      - "8080:80"                       # routing mesh: port 8080 on every node
+      - "17380:80"                      # routing mesh: port 17380 on every node
     configs:
       - source: nginx_conf
         target: /etc/nginx/conf.d/default.conf
