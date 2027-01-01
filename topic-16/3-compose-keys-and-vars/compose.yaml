@@ -6,7 +6,7 @@ services:
         APP_VERSION: "2.1"          # --build-arg: for the ARG line in the Dockerfile
     image: counter-vars:${TAG:-dev} # ${...}: filled in from .env (or "dev" if TAG is not set)
     ports:
-      - "16280:8080"
+      - "16380:8080"
     environment:
       LOG_LEVEL: debug              # -e: a variable in the container
     env_file:

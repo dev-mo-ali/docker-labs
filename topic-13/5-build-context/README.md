@@ -1,9 +1,11 @@
-https://devops-corse.pages.dev/docker/docker#116
+# Topic 13 – Lab 5: Build context
 
-# Topic 13 – Build context
+Slides: https://devops-corse.pages.dev/docker/docker#116
 
 The build context is the folder given as the **last argument** of `docker build`.
 It is sent to the builder, and `COPY` can only use files inside it.
+
+## Files
 
 ```
 5-build-context/
@@ -18,7 +20,15 @@ It is sent to the builder, and `COPY` can only use files inside it.
     └── node_modules/
 ```
 
-Run all commands from the `5-build-context` folder.
+## Before you start
+
+Open the terminal in the `topic-13` folder, then go into the lab folder:
+
+```bash
+cd 5-build-context
+```
+
+Run all commands from there. When you finish the lab, `cd ..` takes you back to `topic-13`.
 
 ## 1. Build with a local folder as the context
 

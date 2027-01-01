@@ -1,0 +1,6 @@
+# An old, unsupported base image and an old library: many known CVEs
+FROM node:18-alpine3.18
+WORKDIR /app
+RUN npm init -y && npm install lodash@4.17.15
+USER node
+CMD ["node", "-e", "console.log(require('lodash').VERSION)"]

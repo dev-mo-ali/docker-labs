@@ -1,4 +1,6 @@
-# Topic 17 – Docker stack: deploy a whole app to the Swarm
+# Topic 17 – Lab 3: Deploy a whole app to the Swarm with a Docker stack
+
+Slides: https://devops-corse.pages.dev/docker/docker
 
 In [1-swarm](../1-swarm/README.md) you started services one by one with
 `docker service create`. A **stack** does it from a file: you describe all the
@@ -11,16 +13,20 @@ services, networks, volumes, configs and secrets of an app in one YAML file
                                                               redis (1 replica, on the manager, volume)
 ```
 
+`traefik/whoami` is a tiny web server that answers with the name of the container
+that served the request (`Hostname:`) and a name we choose (`Name:`). That makes load
+balancing and updates easy to see.
+
+## Files
+
 | File | What it is |
 |---|---|
 | `stack.yaml` | the stack: `proxy` (nginx), `app` (`traefik/whoami`), `redis` |
 | `nginx.conf` | the nginx config, given to `proxy` as a Swarm **config** |
 
-`traefik/whoami` is a tiny web server that answers with the name of the container
-that served the request (`Hostname:`) and a name we choose (`Name:`). That makes load
-balancing and updates easy to see.
+## Before you start
 
-**Before you start:** the 3-node Swarm from [1-swarm](../1-swarm/README.md) must be
+**Needs:** the 3-node Swarm from [1-swarm](../1-swarm/README.md) must be
 running (its steps 1 to 4), and its service list should be empty (remove the `web`
 service of 1-swarm: `docker exec manager docker service rm web`). The manager maps port
 17380 to your host for this lab. Check it:
@@ -30,8 +36,15 @@ docker exec manager docker node ls          # manager, worker1, worker2: Ready
 docker exec manager docker service ls       # empty
 ```
 
-Run all commands from the `topic-17/3-stack` folder. Swarm commands run **inside**
-the manager: `docker exec manager docker ...`.
+Open the terminal in the `topic-17` folder, then go into the lab folder:
+
+```bash
+cd 3-stack
+```
+
+Run all commands from there. When you finish the lab, `cd ..` takes you back to `topic-17`.
+
+Swarm commands run **inside** the manager: `docker exec manager docker ...`.
 
 > Git Bash users: run `export MSYS_NO_PATHCONV=1` once in your terminal first.
 > Without it, Git Bash turns `manager:/lab` into `manager:C:/Program Files/Git/lab`.

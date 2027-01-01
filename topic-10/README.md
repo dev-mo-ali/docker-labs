@@ -1,14 +1,20 @@
-https://devops-corse.pages.dev/docker/docker#93
-
 # Topic 10 – Bind Mount Demo with Nginx
+
+Slides: https://devops-corse.pages.dev/docker/docker#93
 
 A bind mount maps a **host folder** into the container. The container serves
 the host's files directly, so edits on the host show up on refresh with no
 rebuild and no restart.
 
-Files: `html/index.html` (the page being served).
+## Files
 
-Run all commands from the `topic-10` folder.
+| File | What it is |
+|---|---|
+| `html/index.html` | the page being served |
+
+## Before you start
+
+Open the terminal in the `topic-10` folder and run all commands from there.
 
 ## 1. Run Nginx with a bind mount
 

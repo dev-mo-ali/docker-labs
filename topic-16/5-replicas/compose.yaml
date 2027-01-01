@@ -1,0 +1,16 @@
+# Replicas: several containers from one service.
+
+services:
+  web:
+    build: .                      # build the image from the Dockerfile in this folder
+    deploy:
+      replicas: 3                 # docker compose up -d starts three web containers
+    ports:
+      - "16580-16582:8080"        # three host ports for three replicas
+    # no container_name here: a service with a fixed name cannot be scaled
+    depends_on:
+      - redis
+    restart: unless-stopped
+
+  redis:                          # stays one container; all web replicas share it
+    image: redis:alpine

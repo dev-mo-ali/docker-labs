@@ -1,9 +1,11 @@
-https://devops-corse.pages.dev/docker/docker#112
+# Topic 13 – Lab 2: Nginx and one HTML page (build context)
 
-# Topic 13 – Example: Nginx and one HTML page (build context)
+Slides: https://devops-corse.pages.dev/docker/docker#112
 
-Point: `COPY` paths are relative to the **build context** (the last argument of
+`COPY` paths are relative to the **build context** (the last argument of
 `docker build`), not to the Dockerfile's folder.
+
+## Files
 
 ```
 2-build-site/
@@ -13,14 +15,15 @@ Point: `COPY` paths are relative to the **build context** (the last argument of
     └── index.html
 ```
 
-Dockerfile:
+## Before you start
 
-```dockerfile
-FROM nginx:alpine
-COPY index.html /usr/share/nginx/html/index.html
+Open the terminal in the `topic-13` folder, then go into the lab folder:
+
+```bash
+cd 2-build-site
 ```
 
-Run all commands from the `2-build-site` folder.
+Run all commands from there. When you finish the lab, `cd ..` takes you back to `topic-13`.
 
 ## 1. Wrong context -> error
 

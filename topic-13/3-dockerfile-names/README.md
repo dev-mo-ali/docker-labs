@@ -1,6 +1,6 @@
-https://devops-corse.pages.dev/docker/docker#112
+# Topic 13 – Lab 3: Dockerfile names
 
-# Topic 13 – Dockerfile names
+Slides: https://devops-corse.pages.dev/docker/docker#112
 
 The Dockerfile does not have to be called `Dockerfile`. Use `-f` to choose
 which instruction file to build from.
@@ -15,6 +15,8 @@ docker build -f <Dockerfile-path> -t <image-name> <context-path>
 | `-t`          | Name of the resulting image                      |
 | Last argument | Which files are available to `COPY`              |
 
+## Files
+
 ```
 3-dockerfile-names/
 └── web-app/                    # build context
@@ -24,7 +26,15 @@ docker build -f <Dockerfile-path> -t <image-name> <context-path>
     └── prod.html
 ```
 
-Run all commands from the `3-dockerfile-names` folder.
+## Before you start
+
+Open the terminal in the `topic-13` folder, then go into the lab folder:
+
+```bash
+cd 3-dockerfile-names
+```
+
+Run all commands from there. When you finish the lab, `cd ..` takes you back to `topic-13`.
 
 ## 1. Build with custom Dockerfile names
 

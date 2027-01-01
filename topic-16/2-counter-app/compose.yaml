@@ -2,7 +2,7 @@ services:
   web:
     build: .                      # build the image from the Dockerfile in this folder
     ports:
-      - "16180:8080"               # host port 16180 -> container port 8080
+      - "16280:8080"               # host port 16280 -> container port 8080
     networks:
       - counter-net
     depends_on:

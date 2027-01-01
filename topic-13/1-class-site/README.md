@@ -1,49 +1,60 @@
-https://devops-corse.pages.dev/docker/docker#109
+# Topic 13 – Lab 1: Build the class site with a Dockerfile
 
-# Topic 13 – Dockerfile: build the class site
+Slides: https://devops-corse.pages.dev/docker/docker#109
 
-Files: `1-class-site/Dockerfile` and `1-class-site/index.html`.
+Build an Nginx image with the class page inside it, run it, and see that the page
+is baked into the image (unlike a bind mount).
 
-Run commands from the `topic-13` folder: that folder is the build context, so the
-Dockerfile can `COPY 1-class-site/`. Because the Dockerfile is not in the context root,
-point to it with `-f`.
+## Files
 
-## Dockerfile
+| File | What it is |
+|---|---|
+| `Dockerfile` | copies `index.html` into an `nginx:alpine` image |
+| `index.html` | the class page |
 
-```dockerfile
-FROM nginx:alpine
-COPY 1-class-site/ /usr/share/nginx/html/
-EXPOSE 80
-```
+## Before you start
 
-## Demo
+Open the terminal in the `topic-13` folder, then go into the lab folder:
 
 ```bash
-# 1. Build the image
-docker build -f 1-class-site/Dockerfile -t class-site:v1 .
+cd 1-class-site
+```
 
-# 2. Run it
+Run all commands from there. When you finish the lab, `cd ..` takes you back to `topic-13`.
+
+## 1. Build the image
+
+```bash
+docker build -t class-site:v1 .
+```
+
+## 2. Run it
+
+```bash
 docker run -d --name class-site -p 13180:80 class-site:v1
+```
 
-# 3. Open http://localhost:13180  -> "Welcome to the Class Site v1"
+Open http://localhost:13180: it shows "Welcome to the Class Site v1".
 
-# 4. Inspect the image and its layers
+## 3. Inspect the image and its layers
+
+```bash
 docker images class-site
 docker history class-site:v1
 ```
 
-## Show that the page is baked in (unlike a bind mount)
+## 4. Show that the page is baked in (unlike a bind mount)
 
-Edit `1-class-site/index.html` (change `v1` to `v2`) and refresh: nothing changes.
+Edit `index.html` (change `v1` to `v2`) and refresh: nothing changes.
 Rebuild and replace the container to see the update:
 
 ```bash
-docker build -f 1-class-site/Dockerfile -t class-site:v2 .
+docker build -t class-site:v2 .
 docker rm -f class-site
 docker run -d --name class-site -p 13180:80 class-site:v2
 ```
 
-## Cleanup
+## 5. Cleanup
 
 ```bash
 docker rm -f class-site

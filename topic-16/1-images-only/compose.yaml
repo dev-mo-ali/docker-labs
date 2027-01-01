@@ -1,0 +1,40 @@
+# No Dockerfile here: every service runs a ready-made image from Docker Hub.
+# All the setup is done in this file with environment, ports, volumes and healthcheck.
+
+services:
+  wordpress:
+    image: wordpress:6                # pull this image, nothing to build
+    ports:
+      - "16180:80"                    # host port 16180 -> container port 80
+    environment:                      # the image reads these variables to find its database
+      WORDPRESS_DB_HOST: db           # the service name is the host name
+      WORDPRESS_DB_NAME: wordpress
+      WORDPRESS_DB_USER: wp
+      WORDPRESS_DB_PASSWORD: secret   # lab only; keep real passwords out of Git
+    volumes:
+      - wp-data:/var/www/html         # themes, plugins and uploads
+    depends_on:
+      db:
+        condition: service_healthy    # wait until MySQL accepts connections
+    restart: unless-stopped
+
+  db:
+    image: mysql:8.4
+    environment:                      # on the first start the image creates this database and user
+      MYSQL_DATABASE: wordpress
+      MYSQL_USER: wp
+      MYSQL_PASSWORD: secret
+      MYSQL_ROOT_PASSWORD: rootsecret
+    volumes:
+      - db-data:/var/lib/mysql        # the database files
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uwp", "-psecret"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 30s
+    restart: unless-stopped
+
+volumes:
+  wp-data:
+  db-data:

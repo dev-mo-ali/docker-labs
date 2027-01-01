@@ -1,10 +1,12 @@
-https://devops-corse.pages.dev/docker/docker
+# Topic 13 – Lab 8: .env files and multiple environments (Nginx)
 
-# Topic 13 – .env files and multiple environments (Nginx)
+Slides: https://devops-corse.pages.dev/docker/docker
 
 One image, three environments: `development`, `staging`, `production`.
 Each environment has its own env file; the image never contains them.
 Nginx fills `index.html` from the container's environment variables at start.
+
+## Files
 
 ```
 8-env-file/
@@ -16,7 +18,15 @@ Nginx fills `index.html` from the container's environment variables at start.
 └── .env.production
 ```
 
-Run all commands from the `8-env-file` folder.
+## Before you start
+
+Open the terminal in the `topic-13` folder, then go into the lab folder:
+
+```bash
+cd 8-env-file
+```
+
+Run all commands from there. When you finish the lab, `cd ..` takes you back to `topic-13`.
 
 ## 1. Build the image once
 

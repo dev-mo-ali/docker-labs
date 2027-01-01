@@ -1,4 +1,6 @@
-# Topic 17 – Docker Swarm on one machine (Docker-in-Docker lab)
+# Topic 17 – Lab 1: Docker Swarm on one machine (Docker-in-Docker)
+
+Slides: https://devops-corse.pages.dev/docker/docker
 
 A Swarm cluster needs several machines. This lab fakes them: `compose.yaml` starts
 three `docker:dind` containers, and each one runs its **own Docker Engine**. One
@@ -24,7 +26,21 @@ Each node keeps its engine data (images, Swarm state) in its own volume
 You run Swarm commands **inside** the manager with `docker exec manager docker ...`.
 The `docker` on your own machine only starts and stops the three node containers.
 
-Run all commands from the `topic-17/1-swarm` folder.
+## Files
+
+| File | What it is |
+|---|---|
+| `compose.yaml` | the three node containers, their network and their volumes |
+
+## Before you start
+
+Open the terminal in the `topic-17` folder, then go into the lab folder:
+
+```bash
+cd 1-swarm
+```
+
+Run all commands from there. When you finish the lab, `cd ..` takes you back to `topic-17`.
 
 > Lab only: the nodes run as `privileged` containers, which is what Docker-in-Docker needs.
 > Don't use this setup on a shared or production machine.

@@ -1,0 +1,19 @@
+services:
+  frontend:
+    build: ./frontend
+    ports:
+      - "19280:80"                # host port 19280 -> container port 80
+    depends_on:
+      - backend
+
+  backend:
+    build: ./backend
+    models:
+      llm:
+        endpoint_var: MODEL_HOST      # Compose puts the API address in this variable
+        model_var: LLM_MODEL_NAME     # ... and the model name in this one
+
+models:
+  llm:
+    model: ${LLM_MODEL}
+    context_size: 4096                # max tokens (question + history + answer)

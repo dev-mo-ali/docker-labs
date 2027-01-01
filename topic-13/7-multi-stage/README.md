@@ -1,13 +1,27 @@
-https://devops-corse.pages.dev/docker/docker#122
+# Topic 13 – Lab 7: Multi-stage build (Vue.js)
 
-# Topic 13 – Multi-stage build (Vue.js)
+Slides: https://devops-corse.pages.dev/docker/docker#122
 
 Build the Vue app in one stage (Node.js), ship only the built files in a second stage (Nginx).
 
-- `Dockerfile.single` : one stage, the image keeps Node.js, `node_modules` and the source
-- `Dockerfile`        : two stages: `build` (node) -> `prod` (nginx, only `dist/`)
+## Files
 
-Run all commands from the `7-multi-stage` folder.
+| File | What it is |
+|---|---|
+| `Dockerfile.single` | one stage, the image keeps Node.js, `node_modules` and the source |
+| `Dockerfile` | two stages: `build` (node) -> `prod` (nginx, only `dist/`) |
+| `src/`, `index.html`, `package.json`, `vite.config.js` | the Vue app |
+| `.dockerignore` | files left out of the build context |
+
+## Before you start
+
+Open the terminal in the `topic-13` folder, then go into the lab folder:
+
+```bash
+cd 7-multi-stage
+```
+
+Run all commands from there. When you finish the lab, `cd ..` takes you back to `topic-13`.
 
 ## 1. Build both images
 

@@ -1,9 +1,22 @@
-https://devops-corse.pages.dev/docker/docker
+# Topic 13 – Lab 9: Run a script file with CMD
 
-# Topic 13 – Run a script file with CMD
+Slides: https://devops-corse.pages.dev/docker/docker
 
 Start a container with your own shell script instead of a single command,
 and learn the 4 rules that make it work.
+
+## How it works
+
+A script in `CMD` works when it follows 4 rules:
+
+| # | Rule | In this lab |
+|---|------|-------------|
+| 1 | The first line is a **shebang** that names an interpreter that exists in the image | `#!/bin/sh` (alpine has no `bash`) |
+| 2 | The file is **executable** | `RUN chmod +x start.sh` |
+| 3 | The file has **LF** line endings, not Windows CRLF | `.gitattributes` + `sed -i 's/\r$//'` |
+| 4 | Use the **exec form** with a path to the file | `CMD ["./start.sh"]` (relative to `WORKDIR`) |
+
+## Files
 
 ```
 9-cmd-script/
@@ -15,25 +28,15 @@ and learn the 4 rules that make it work.
 └── .dockerignore
 ```
 
-Run all commands from the `9-cmd-script` folder.
+## Before you start
 
-## The 4 rules for a script in CMD
+Open the terminal in the `topic-13` folder, then go into the lab folder:
 
-| # | Rule | In this lab |
-|---|------|-------------|
-| 1 | The first line is a **shebang** that names an interpreter that exists in the image | `#!/bin/sh` (alpine has no `bash`) |
-| 2 | The file is **executable** | `RUN chmod +x start.sh` |
-| 3 | The file has **LF** line endings, not Windows CRLF | `.gitattributes` + `sed -i 's/\r$//'` |
-| 4 | Use the **exec form** with a path to the file | `CMD ["./start.sh"]` (relative to `WORKDIR`) |
-
-```dockerfile
-FROM alpine:3.20
-WORKDIR /app
-COPY start.sh .
-RUN sed -i 's/\r$//' start.sh && chmod +x start.sh
-ENV NAME=Docker
-CMD ["./start.sh"]
+```bash
+cd 9-cmd-script
 ```
+
+Run all commands from there. When you finish the lab, `cd ..` takes you back to `topic-13`.
 
 ## 1. Build and run
 
@@ -109,12 +112,8 @@ echo "Command to run: $*"
 exec "$@"          # replace this script with the CMD -> CMD becomes PID 1
 ```
 
-```dockerfile
-ENTRYPOINT ["./entrypoint.sh"]
-CMD ["./start.sh", "from-cmd"]
-```
-
-Docker runs `./entrypoint.sh ./start.sh from-cmd`.
+`Dockerfile.entrypoint` sets the script as `ENTRYPOINT` and `./start.sh from-cmd` as `CMD`,
+so Docker runs `./entrypoint.sh ./start.sh from-cmd`.
 
 ```bash
 docker build -f Dockerfile.entrypoint -t cmdscript:entry .

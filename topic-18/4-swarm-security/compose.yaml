@@ -1,0 +1,27 @@
+name: t18-swarm
+
+# Two fake machines, each with its own Docker Engine (see topic-17/1-swarm)
+services:
+  manager:
+    image: docker:dind
+    container_name: t18-manager
+    hostname: manager
+    privileged: true              # Docker-in-Docker needs it. Lab only!
+    environment:
+      DOCKER_TLS_CERTDIR: ""
+    volumes:
+      - manager-data:/var/lib/docker
+
+  worker:
+    image: docker:dind
+    container_name: t18-worker
+    hostname: worker
+    privileged: true
+    environment:
+      DOCKER_TLS_CERTDIR: ""
+    volumes:
+      - worker-data:/var/lib/docker
+
+volumes:
+  manager-data:
+  worker-data:

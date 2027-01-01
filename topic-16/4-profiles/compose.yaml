@@ -6,7 +6,7 @@ services:
   web:                              # stands in for the app (in a real project: image: my-app)
     image: nginx:alpine
     ports:
-      - "16380:80"
+      - "16480:80"
 
   mysql:                            # no profile: always starts
     image: mysql:8.4
@@ -14,10 +14,10 @@ services:
       MYSQL_ROOT_PASSWORD: secret   # lab only; keep real passwords out of Git
       MYSQL_DATABASE: app
 
-  phpmyadmin:                       # database UI: http://localhost:16381 (root / secret)
+  phpmyadmin:                       # database UI: http://localhost:16481 (root / secret)
     image: phpmyadmin
     ports:
-      - "16381:80"
+      - "16481:80"
     environment:
       PMA_HOST: mysql
     depends_on:
@@ -25,10 +25,10 @@ services:
     profiles:
       - debug
 
-  mailpit:                          # catches the app's test emails: http://localhost:16382
+  mailpit:                          # catches the app's test emails: http://localhost:16482
     image: axllent/mailpit
     ports:
-      - "16382:8025"                 # web UI
-      - "16383:1025"                 # SMTP, the app sends mail to mailpit:1025
+      - "16482:8025"                 # web UI
+      - "16483:1025"                 # SMTP, the app sends mail to mailpit:1025
     profiles:
       - development

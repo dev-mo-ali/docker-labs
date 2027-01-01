@@ -1,4 +1,6 @@
-# Topic 17 – Docker Swarm secrets
+# Topic 17 – Lab 2: Docker Swarm secrets
+
+Slides: https://devops-corse.pages.dev/docker/docker
 
 A **secret** is a piece of sensitive data that a service needs but should not have
 in its image, its `compose.yaml` or its environment variables, for example:
@@ -10,13 +12,17 @@ in its image, its `compose.yaml` or its environment variables, for example:
 You store it once in the Swarm, then grant it to the services that need it. Only those
 services can read it, and only as a file.
 
+## Files
+
 | File | What it is |
 |---|---|
 | `stack.yaml` | a Swarm stack: `db` (Postgres) and `api` get secrets, `web` (nginx) gets none |
 | `compose.yaml` | the same idea with plain Docker Compose on your machine, to compare |
 | `.gitignore` | keeps the secret files (`*.txt`) you create in this lab out of Git |
 
-**Before you start:** the 3-node Swarm from [1-swarm](../1-swarm/README.md) must be
+## Before you start
+
+**Needs:** the 3-node Swarm from [1-swarm](../1-swarm/README.md) must be
 running (its steps 1 to 4: nodes started, Swarm created, workers joined).
 Check it:
 
@@ -24,8 +30,15 @@ Check it:
 docker exec manager docker node ls          # manager, worker1, worker2: Ready
 ```
 
-Run all commands from the `topic-17/2-secrets` folder. As in 1-swarm, Swarm commands
-run **inside** the manager: `docker exec manager docker ...`.
+Open the terminal in the `topic-17` folder, then go into the lab folder:
+
+```bash
+cd 2-secrets
+```
+
+Run all commands from there. When you finish the lab, `cd ..` takes you back to `topic-17`.
+
+As in 1-swarm, Swarm commands run **inside** the manager: `docker exec manager docker ...`.
 
 > Git Bash users: run `export MSYS_NO_PATHCONV=1` once in your terminal first.
 > Without it, Git Bash turns `/run/secrets/db_password` into

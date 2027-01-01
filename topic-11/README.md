@@ -1,6 +1,6 @@
-https://devops-corse.pages.dev/docker/docker#98
-
 # Topic 11 – To-do List App, Version 1 (Docker CLI only)
+
+Slides: https://devops-corse.pages.dev/docker/docker#98
 
 A two-container to-do app built **only with `docker` commands**: no Dockerfile,
 no build, no Compose.
@@ -18,6 +18,14 @@ no build, no Compose.
                                                                                              │
                                                                                       t11-todo-data volume
 ```
+
+## Files
+
+None. This lab uses only `docker` commands and images from Docker Hub.
+
+## Before you start
+
+Open the terminal in the `topic-11` folder and run all commands from there.
 
 ## 1. Build it, in this order
 
@@ -92,7 +100,9 @@ Reload the page: the **three tasks are still there**.
 | `port is already allocated` | something else uses 11080. Stop it or use `-p 11081:80` |
 | Tasks gone after recreate | the volume is mounted at the wrong path |
 
-## 5. Cleanup (deletes the tasks)
+## 5. Cleanup
+
+This deletes the tasks.
 
 ```powershell
 docker rm -f t11-todo-web t11-todo-db

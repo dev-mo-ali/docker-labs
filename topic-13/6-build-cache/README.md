@@ -1,14 +1,28 @@
-https://devops-corse.pages.dev/docker/docker#120
+# Topic 13 – Lab 6: Build cache and instruction order
 
-# Topic 13 – Build cache and instruction order
+Slides: https://devops-corse.pages.dev/docker/docker#120
 
 Docker caches each instruction as a layer. When one layer changes, **it and every layer after it** are rebuilt.
 So: put rarely changing steps first, often changing steps last.
 
-- `Dockerfile.bad`  : `COPY . .` then `RUN npm install`
-- `Dockerfile.good` : `COPY package.json` then `RUN npm install` then `COPY server.js`
+## Files
 
-Run all commands from the `6-build-cache` folder.
+| File | What it is |
+|---|---|
+| `Dockerfile.bad` | `COPY . .` then `RUN npm install` |
+| `Dockerfile.good` | `COPY package.json` then `RUN npm install` then `COPY server.js` |
+| `server.js`, `package.json` | the Node.js app |
+| `.dockerignore` | files left out of the build context |
+
+## Before you start
+
+Open the terminal in the `topic-13` folder, then go into the lab folder:
+
+```bash
+cd 6-build-cache
+```
+
+Run all commands from there. When you finish the lab, `cd ..` takes you back to `topic-13`.
 
 ## 1. First build of both (nothing cached)
 

@@ -1,6 +1,6 @@
-https://devops-corse.pages.dev/docker/docker#104
-
 # Topic 12 – An Image from a Container (`docker commit`)
+
+Slides: https://devops-corse.pages.dev/docker/docker#104
 
 When you remove a container, its writable layer is lost. `docker commit` saves
 the container's current state as a **new image**:
@@ -39,6 +39,14 @@ the container's current state as a **new image**:
 |---|---|
 | files in the writable layer | data in mounted **volumes** |
 | settings: start command (`CMD`), `ENV`, exposed ports | running **processes** and their **memory** |
+
+## Files
+
+None. This lab uses only `docker` commands.
+
+## Before you start
+
+Open the terminal in the `topic-12` folder and run all commands from there.
 
 ## 1. Run and change the container
 

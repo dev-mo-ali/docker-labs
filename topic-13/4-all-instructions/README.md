@@ -1,8 +1,28 @@
-https://devops-corse.pages.dev/docker/docker#114
+# Topic 13 – Lab 4: One Dockerfile with every instruction (Node.js)
 
-# Topic 13 – One Dockerfile with every instruction (Node.js)
+Slides: https://devops-corse.pages.dev/docker/docker#114
 
-Run all commands from the `4-all-instructions` folder.
+One Dockerfile that uses every common instruction (`ARG`, `ENV`, `ADD`, `USER`,
+`HEALTHCHECK`, `ENTRYPOINT` + `CMD`, ...). Each instruction has a comment that explains it.
+
+## Files
+
+| File | What it is |
+|---|---|
+| `Dockerfile` | every instruction, each with a comment |
+| `server.js`, `package.json` | the Node.js (Express) app |
+| `public/index.html` | the page the app serves |
+| `assets.tar.gz` | an archive with `style.css`, unpacked by `ADD` |
+
+## Before you start
+
+Open the terminal in the `topic-13` folder, then go into the lab folder:
+
+```bash
+cd 4-all-instructions
+```
+
+Run all commands from there. When you finish the lab, `cd ..` takes you back to `topic-13`.
 
 ## 1. Build
 

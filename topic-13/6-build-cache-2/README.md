@@ -1,11 +1,27 @@
-https://devops-corse.pages.dev/docker/docker#120
+# Topic 13 – Lab 6b: Build cache 2 (slow steps first, changing files last)
 
-# Topic 13 – Build cache 2: slow steps first, changing files last
+Slides: https://devops-corse.pages.dev/docker/docker#120
 
 The Dockerfile installs `curl` (slow) first and copies `index.html` (changes often) last.
 Because of this order, editing `index.html` only rebuilds the last layer.
 
-Run all commands from the `6-build-cache-2` folder.
+## Files
+
+| File | What it is |
+|---|---|
+| `Dockerfile` | installs `curl` first, copies `index.html` last |
+| `index.html` | the page, the file that changes often |
+| `.dockerignore` | files left out of the build context |
+
+## Before you start
+
+Open the terminal in the `topic-13` folder, then go into the lab folder:
+
+```bash
+cd 6-build-cache-2
+```
+
+Run all commands from there. When you finish the lab, `cd ..` takes you back to `topic-13`.
 
 ## 1. First build (nothing cached)
 

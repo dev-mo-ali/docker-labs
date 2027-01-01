@@ -1,6 +1,6 @@
-https://devops-corse.pages.dev/docker/docker#135
-
 # Topic 15 – To-do List App, Version 2 (your own image + registry)
+
+Slides: https://devops-corse.pages.dev/docker/docker#135
 
 The same two-container app as [version 1](../topic-11/README.md), but the web
 container now runs **an image you build yourself**. You push it to a repository
@@ -25,9 +25,16 @@ and run it from there. Still plain `docker run`, no Compose.
                                                                                         t15-todo-data volume
 ```
 
-Files:
+## Files
 
-- `todo-app/`: the app and its Dockerfile
+| File | What it is |
+|---|---|
+| `todo-app/server.js`, `todo-app/package.json` | the to-do app |
+| `todo-app/Dockerfile`, `todo-app/.dockerignore` | how the image is built |
+
+## Before you start
+
+Open the terminal in the `topic-15` folder and run all commands from there.
 
 ## 1. The app
 
@@ -39,22 +46,12 @@ the `todos` table itself (`CREATE TABLE IF NOT EXISTS`). Routes: `GET /`, `POST 
 
 ## 2. The Dockerfile
 
-```dockerfile
-# official, versioned base
-FROM node:22-alpine
-ENV NODE_ENV=production
-WORKDIR /usr/src/app
-# dependencies first → cached layer
-COPY package.json ./
-RUN npm install --omit=dev && npm cache clean --force
-# source last
-COPY server.js ./
-# non-root
-USER node
-EXPOSE 3000
-# exec form
-CMD ["node", "server.js"]
-```
+Open `todo-app/Dockerfile` and find these points:
+
+- an official, versioned base image
+- dependencies first (a cached layer), source last
+- a non-root user
+- `CMD` in exec form
 
 There is no password in the Dockerfile, the image or the source. The DB settings are passed with `-e` at run time.
 `.dockerignore` keeps `node_modules`, `.git` and `.env` out of the build context.
@@ -128,7 +125,9 @@ The v1 test still passes: `docker rm -f t15-todo-db`, run it again with the same
 | `npm install` runs on every build | `COPY . .` before `npm install`: copy `package.json` first |
 | Tasks gone after 2.1 | you removed the volume, or ran `t15-todo-db` without `-v t15-todo-data:...` |
 
-## 7. Cleanup (deletes the tasks)
+## 7. Cleanup
+
+This deletes the tasks.
 
 ```powershell
 docker rm -f t15-todo-web t15-todo-db registry

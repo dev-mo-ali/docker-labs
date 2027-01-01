@@ -1,12 +1,9 @@
-https://devops-corse.pages.dev/docker/docker#125
-
 # Topic 14 – Push the To-do App to Docker Hub
+
+Slides: https://devops-corse.pages.dev/docker/docker#125
 
 Build the to-do app into an image, push it to **your Docker Hub account**, then
 run it from Docker Hub as any other machine would.
-
-Before you start: make a free account on https://hub.docker.com.
-In every command, replace `yourname` with **your Docker ID**.
 
 | Piece | Name | Details |
 |---|---|---|
@@ -25,9 +22,19 @@ In every command, replace `yourname` with **your Docker ID**.
                                   t14-todo-db:5432 ── t14-todo-data volume
 ```
 
-Files:
+## Files
 
-- `todo-app/`: `server.js`, `package.json`, `Dockerfile`, `.dockerignore`
+| File | What it is |
+|---|---|
+| `todo-app/server.js`, `todo-app/package.json` | the to-do app |
+| `todo-app/Dockerfile`, `todo-app/.dockerignore` | how the image is built |
+
+## Before you start
+
+**Needs:** a free account on https://hub.docker.com.
+In every command, replace `yourname` with **your Docker ID**.
+
+Open the terminal in the `topic-14` folder and run all commands from there.
 
 ## 1. The image name is the address
 
@@ -45,10 +52,8 @@ Files:
 ## 2. Build
 
 ```powershell
-cd todo-app
-docker build -t yourname/todo-web:1.0 .
+docker build -t yourname/todo-web:1.0 ./todo-app
 docker image ls yourname/todo-web
-cd ..
 ```
 
 Already built it under a short name? `docker tag` just adds a second name to

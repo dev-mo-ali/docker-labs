@@ -1,0 +1,28 @@
+name: t18-hardening
+
+services:
+  # The same app with Docker's defaults and a root user
+  default:
+    build: ./app
+    image: t18-app:default
+    ports:
+      - "127.0.0.1:18180:3000"
+
+  # The same app with every layer from this lab
+  hardened:
+    build:
+      context: ./app
+      dockerfile: Dockerfile.hardened
+    image: t18-app:hardened
+    cap_drop:
+      - ALL                       # port 3000, no chown: needs no capability at all
+    security_opt:
+      - no-new-privileges:true    # setuid programs can't give more rights
+    read_only: true               # root filesystem can't be written
+    tmpfs:
+      - /tmp                      # except this folder, in memory
+    mem_limit: 256m
+    cpus: 0.5
+    pids_limit: 100
+    ports:
+      - "127.0.0.1:18181:3000"    # only reachable from this machine
