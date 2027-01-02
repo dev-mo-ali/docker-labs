@@ -2,7 +2,7 @@ services:
   frontend:
     build: ./frontend
     ports:
-      - "19280:80"                # host port 19280 -> container port 80
+      - "19180:80"                # host port 19180 -> container port 80
     depends_on:
       - backend
 

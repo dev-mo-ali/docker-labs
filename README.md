@@ -41,6 +41,7 @@ commands, with the Bash versions where they differ.
 | 16 | [Compose keys and variables](topic-16/3-compose-keys-and-vars/README.md) | `healthcheck`, `depends_on`, limits, `.env`, `env_file` |
 | 16 | [Compose profiles](topic-16/4-profiles/README.md) | optional services with `--profile` |
 | 16 | [Compose replicas](topic-16/5-replicas/README.md) | `--scale`, `deploy.replicas`, port ranges, `--index` |
+| 16 | [Nginx proxy in front of replicas](topic-16/6-nginx-proxy/README.md) | reverse proxy, load balancing, one host port, scaling behind Nginx |
 | 17 | [Docker Swarm](topic-17/1-swarm/README.md) | a 3-node cluster with Docker-in-Docker, services, failover |
 | 17 | [Swarm secrets](topic-17/2-secrets/README.md) | `docker secret`, `/run/secrets`, `_FILE` variables, rotation, stack vs Compose secrets |
 | 17 | [Docker stack](topic-17/3-stack/README.md) | `docker stack deploy`, overlay networks, configs, service DNS, rolling updates, rollback, placement |
@@ -48,8 +49,7 @@ commands, with the Bash versions where they differ.
 | 18 | [Scan images](topic-18/2-scanning/README.md) | CVEs, Trivy, Docker Scout, fixing an old image, failing a pipeline |
 | 18 | [Sign images](topic-18/3-signing/README.md) | Cosign keys, sign and verify, digests, a replaced tag |
 | 18 | [Swarm security](topic-18/4-swarm-security/README.md) | node certificates, join tokens, encrypted networks, autolock |
-| 19 | [Docker and AI: a local chatbot](topic-19/1-provider-service/README.md) | Docker Model Runner, a local language model, its API, a chatbot with a Compose `provider` service |
-| 19 | [Docker and AI: the `models:` element](topic-19/2-models-element/README.md) | the same chatbot with the newer top-level `models:` element, `endpoint_var`, `context_size` |
+| 19 | [Docker and AI: a local chatbot](topic-19/1-models-element/README.md) | Docker Model Runner, a local language model, its API, a chatbot with the Compose `models:` element |
 | 20 | [Docker and WebAssembly](topic-20/README.md) | a Rust app compiled to Wasm, a `scratch` image for `wasi/wasm`, the Spin runtime |
 
 ## Extra projects (`other/`)
@@ -75,10 +75,10 @@ commands, with the Bash versions where they differ.
   | 13 | 13180 (lab 1), 13280 (2), 13380-13381 (3), 13480-13481 (4), 13580 (5), 13680 (6), 13780-13781 (7), 13880-13885 (8) |
   | 14 | 14080 |
   | 15 | 15080 (app), 15000 (local registry) |
-  | 16 | 16180 (lab 1), 16280 (2), 16380 (3), 16480-16483 (4) |
+  | 16 | 16180 (lab 1), 16280 (2), 16380 (3), 16480-16483 (4), 16580-16582 (5), 16680 (6) |
   | 17 | 17180 (1-swarm), 17380 (3-stack) |
   | 18 | 18180-18182 (1-hardening), 18380 (3-signing) |
-  | 19 | 19180 (1-provider-service), 19280 (2-models-element) |
+  | 19 | 19180 (1-models-element) |
   | 20 | 20080 (Spin in a container), 20081 (Wasm container) |
 
   The to-do labs of topics 11, 14 and 15 also name their containers, network and
